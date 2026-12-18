@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 15: Khái Quát Cuộc Đời Và Sự Nghiệp Của Hồ Chí Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --surface: #F4EFE6;
+      --border: #DDD5C7;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --accent: #991B1B;
+      --bronze: #78350F;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Lora", Georgia, serif;
+      line-height: 1.75;
+    }
+    h1, h2, h3, h4 { font-family: "Playfair Display", Georgia, serif; margin-top: 0; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    header .brand { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer;
+      font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+    }
+    .btn-outline {
+      background: transparent; color: var(--ink); border: 1px solid var(--border);
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+    .hero {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.15; margin-bottom: 1rem; }
+    .section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    .meta { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--bronze); margin-bottom: 0.4rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .card, .doc-card, .milestone {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
+    }
+    blockquote {
+      margin: 1.25rem 0; padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-style: italic; background: rgba(255,255,255,0.5);
+    }
+    blockquote cite { display: block; font-style: normal; font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+    .milestone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .period-block { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px dashed var(--border); }
+    .source-link a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+    .media-box { background: #14110F; color: #F5F5F4; padding: 2rem; border-radius: 10px; }
+    .video-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .video-tab {
+      text-align: left; background: #1F1B18; color: #E7E5E4;
+      border: 1px solid #3F3832; border-radius: 6px; padding: 0.75rem; cursor: pointer;
+    }
+    .video-tab.active { border-color: #D97706; background: #29231E; }
+    .video-tab span { display: block; font-size: 0.75rem; color: #A8A29E; }
+    iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; background: #000; }
+    .hidden { display: none; }
+    .quiz-option {
+      display: block; width: 100%; text-align: left; margin-bottom: 0.5rem;
+      padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; font-family: inherit; font-size: 0.96rem;
+    }
+    .quiz-option.correct { background: #ECFDF5; border-color: #059669; }
+    .quiz-option.wrong { background: #FEF2F2; border-color: #DC2626; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Hồ Chí Minh · Bài 15</div>
+    <nav>
+      <a href="#boi-canh">Bối cảnh</a>
+      <a href="#tien-trinh">Tiến trình 1890–1969</a>
+      <a href="#van-kien">Văn kiện gốc</a>
+      <a href="#media">Nhạc &amp; Video</a>
+      <a href="#on-tap">Ôn tập</a>
+      <a href="#nguon">Nguồn chính thống</a>
+    </nav>
+    <button id="musicBtn" class="btn" type="button">Bật nhạc nền</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="meta">Lịch sử 12 · Chủ đề 6 · Hồ Chí Minh trong lịch sử Việt Nam</div>
+      <h1>Bài 15: Khái Quát Cuộc Đời Và Sự Nghiệp Của Hồ Chí Minh</h1>
+      <p>Hệ thống tư liệu biên niên, văn kiện lịch sử gốc, trích dẫn chính thống từ Cổng Thông tin Hồ Chí Minh, Văn kiện Đảng Cộng sản Việt Nam, Bảo tàng Hồ Chí Minh và Chính phủ.</p>
+    </section>
+
+    <section class="section" id="boi-canh">
+      <div class="meta">Phần I</div>
+      <h2>Những Yếu Tố Ảnh Hưởng Đến Cuộc Đời Và Sự Nghiệp</h2>
+      <div class="grid-3">
+      <article class="card">
+        <div class="meta">01 · Truyền thống văn hiến và cuộc khủng hoảng đường lối cứu nước</div>
+        <h3>Hoàn cảnh đất nước cuối thế kỉ XIX – đầu thế kỉ XX</h3>
+        <p>Việt Nam có nền văn hiến hàng nghìn năm với lòng yêu nước nồng nàn và tinh thần đoàn kết bất khuất. Từ năm 1858, thực dân Pháp xâm lược và thiết lập ách thống trị thực dân – nửa phong kiến tàn bạo, đẩy nhân dân vào cảnh lầm than.</p>
+        <ul>
+          <li>Truyền thống dân tộc: Lòng yêu nước thiết tha, ý chí quật cường chống ngoại xâm, tinh thần cố kết cộng đồng và đạo lý nhân nghĩa là cội nguồn tinh thần đầu tiên hình thành nhân cách Nguyễn Sinh Cung.</li>
+          <li>Mâu thuẫn xã hội gay gắt: Dưới chính sách khai thác thuộc địa của thực dân Pháp, mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc xâm lược và tay sai ngày càng trở nên quyết liệt.</li>
+          <li>Bế tắc về đường lối: Các phong trào yêu nước theo khuynh hướng phong kiến (phong trào Cần Vương, khởi nghĩa Yên Thế) và khuynh hướng dân chủ tư sản (Phan Bội Châu, Phan Châu Trinh, Việt Nam Quốc dân Đảng) tuy anh dũng nhưng đều thất bại, đặt dân tộc trước yêu cầu cấp thiết phải tìm ra con đường cứu nước mới.</li>
+        </ul>
+        <blockquote>
+          <p>“Lúc bấy giờ tôi ủng hộ Cách mạng Tháng Mười chỉ là theo cảm tính tự nhiên... Tôi chưa hiểu hết tầm quan trọng lịch sử của nó.”</p>
+          <cite>— Hồ Chí Minh — Con đường dẫn tôi đến chủ nghĩa Lênin (1960)</cite>
+        </blockquote>
+        <p class="source-link">Nguồn chính thống: <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Cuộc đời và sự nghiệp ↗</a></p>
+      </article>
+
+      <article class="card">
+        <div class="meta">02 · Vùng đất địa linh nhân kiệt, hiếu học và chuyển biến công nghiệp sớm</div>
+        <h3>Hoàn cảnh quê hương Nghệ An giàu truyền thống</h3>
+        <p>Nghệ An nằm ở vùng Bắc Trung Bộ khắc nghiệt về thiên nhiên nhưng nổi tiếng kiên trung, khoa bảng, giàu làn điệu dân ca ví, giặm thấm đẫm nghĩa tình và sớm tiếp thu luồng tư tưởng tiến bộ đầu thế kỉ XX.</p>
+        <ul>
+          <li>Truyền thống đấu tranh kiên cường: Xứ Nghệ là quê hương của nhiều sĩ phu, thủ lĩnh nghĩa quân chống Pháp tiêu biểu như Phan Đình Phùng, Vương Thúc Mậu, tạo nên bầu không khí yêu nước sục sôi từ thuở thiếu thời của Người.</li>
+          <li>Cái nôi văn hóa dân gian &amp; hiếu học: Vùng đất Nam Đàn – Nghệ An nổi tiếng cần cù, trọng chữ nghĩa và sâu nặng nghĩa tình qua những câu hò, điệu ví, giặm.</li>
+          <li>Tác động kinh tế – xã hội mới: Đầu thế kỉ XX, khu công nghiệp Vinh – Bến Thủy hình thành, thu hút đông đảo công nhân và trí thức tiến bộ, giúp thanh niên xứ Nghệ sớm nhạy bén với thời cuộc.</li>
+        </ul>
+        <blockquote>
+          <p>“Quê hương nghĩa trọng tình cao / Năm mươi năm ấy biết bao nhiêu tình.”</p>
+          <cite>— Chủ tịch Hồ Chí Minh — Lời chúc đồng bào Nghệ An khi về thăm quê (1957)</cite>
+        </blockquote>
+        <p class="source-link">Nguồn chính thống: <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer">baotanghochiminh.vn — Quê hương Nghệ An của Chủ tịch Hồ Chí Minh ↗</a></p>
+      </article>
+
+      <article class="card">
+        <div class="meta">03 · Ảnh hưởng trực tiếp từ thân phụ Nguyễn Sinh Sắc và thân mẫu Hoàng Thị Loan</div>
+        <h3>Hoàn cảnh gia đình nhà nho yêu nước thanh bạch</h3>
+        <p>Sinh ra trong gia đình nhà nho nghèo gốc nông dân tại làng Hoàng Trù (xã Kim Liên, Nam Đàn), Người được nuôi dưỡng trong nếp sống cần cù, nhân hậu, trọng nghĩa khí và lòng thương dân sâu sắc.</p>
+        <ul>
+          <li>Thân phụ Phó bảng Nguyễn Sinh Sắc (1862–1929): Một nhà nho yêu nước có tư tưởng tiến bộ, thường xuyên răn dạy con cái “Vật dĩ quan vi quý” (đừng lấy làm quan làm sang) và nêu cao tinh thần “Thương người lao động, gắn bó với nhân dân”.</li>
+          <li>Thân mẫu Hoàng Thị Loan (1868–1901): Người phụ nữ đảm đang, nhân hậu, dệt vải nuôi chồng ăn học và nuôi dạy các con trong đức tính khiêm nhường, nhẫn nại.</li>
+          <li>Anh chị em cùng chung chí hướng: Chị cả Nguyễn Thị Thanh và anh trai Nguyễn Sinh Khiêm đều sớm tham gia phong trào chống Pháp, chịu nhiều tù đày vì nước, hun đúc thêm quyết tâm cứu nước cho Nguyễn Tất Thành.</li>
+        </ul>
+        <blockquote>
+          <p>“Khi tôi độ mười ba tuổi, lần đầu tiên tôi được nghe ba chữ Pháp: Tự do, Bình đẳng, Bác ái... Tôi rất muốn làm quen với nền văn minh Pháp, muốn xem thử những gì ẩn đằng sau những chữ ấy.”</p>
+          <cite>— Hồ Chí Minh trả lời nhà báo Liên Xô Ô-xíp Man-đen-xtam (1923)</cite>
+        </blockquote>
+        <p class="source-link">Nguồn chính thống: <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Thân thế Chủ tịch Hồ Chí Minh ↗</a></p>
+      </article></div>
+    </section>
+
+    <section class="section" id="tien-trinh">
+      <div class="meta">Phần II</div>
+      <h2>Tiểu Sử Và Tiến Trình Hoạt Động Cách Mạng (1890 – 1969)</h2>
+      
+      <section class="period-block" id="period-1">
+        <div class="period-header">
+          <span class="mono">1890 – 1911</span>
+          <span class="sep">·</span>
+          <span>Nguyễn Sinh Cung · Nguyễn Tất Thành · Văn Ba</span>
+        </div>
+        <h3>Thời niên thiếu &amp; Quyết định ra đi tìm đường cứu nước</h3>
+        <p class="lead">Từ cậu bé Nguyễn Sinh Cung ở Làng Sen đến chàng thanh niên Nguyễn Tất Thành học tại Huế, tham gia phong trào chống thuế Trung Kỳ (1908), dạy học tại Trường Dục Thanh (Phan Thiết) và đưa ra quyết định lịch sử sang phương Tây tìm con đường mới cho dân tộc.</p>
+        <div class="milestone-grid">
+          
+            <div class="milestone">
+              <div class="mono date">19/05/1890</div>
+              <h4>Chào đời tại làng Hoàng Trù, xã Kim Liên, Nam Đàn, Nghệ An</h4>
+              <p>Sinh ra trong gia đình nhà nho yêu nước thanh bạch; tuổi thơ gắn bó với làng Hoàng Trù, Làng Sen và kinh đô Huế.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Khởi đầu nhân cách gắn bó mật thiết với nhân dân lao động.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1908</div>
+              <h4>Tham gia phong trào chống thuế ở Trung Kỳ tại Huế</h4>
+              <p>Khi đang học tại Trường Quốc học Huế, Nguyễn Tất Thành tham gia phiên dịch giúp đồng bào nông dân biểu tình đòi giảm sưu thuế.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Bước đầu dấn thân vào hoạt động chính trị chống thực dân.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1910</div>
+              <h4>Dạy học tại Trường Dục Thanh (Phan Thiết)</h4>
+              <p>Giảng dạy quốc văn, Hán văn và thể dục, truyền bá tinh thần yêu nước cho học sinh trước khi vào Sài Gòn.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Khẳng định nhân cách nhà giáo mẫu mực và sự trăn trở về vận mệnh dân tộc.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">05/06/1911</div>
+              <h4>Rời Bến cảng Nhà Rồng (Sài Gòn) ra đi tìm đường cứu nước</h4>
+              <p>Với tên gọi Văn Ba, xin làm phụ bếp trên tàu buôn Pháp Amiral Latouche-Tréville hướng sang phương Tây.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Khởi đầu hành trình 30 năm tìm đường cứu nước với hướng đi hoàn toàn mới so với các bậc tiền bối.</p>
+            </div>
+        </div>
+        <blockquote>
+          <p>“Tôi muốn đi ra ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta.”</p>
+          <cite>— Lời nói của Nguyễn Tất Thành với người bạn Lê (tại Sài Gòn, 1911)</cite>
+        </blockquote>
+        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Giai đoạn 1890–1911 ↗</a></p>
+      </section>
+
+      <section class="period-block" id="period-2">
+        <div class="period-header">
+          <span class="mono">1911 – 1920</span>
+          <span class="sep">·</span>
+          <span>Nguyễn Ái Quốc (từ 1919)</span>
+        </div>
+        <h3>Hành trình khảo sát thế giới &amp; Tìm thấy con đường cứu nước</h3>
+        <p class="lead">Qua gần 10 năm bôn ba qua các châu lục (Á, Âu, Phi, Mỹ), vừa lao động kiếm sống vừa nghiên cứu thực tiễn các cuộc cách mạng tư sản, Người nhận ra bản chất chung của chủ nghĩa thực dân và tìm thấy chân lý cứu nước ở chủ nghĩa Mác – Lênin.</p>
+        <div class="milestone-grid">
+          
+            <div class="milestone">
+              <div class="mono date">1911 – 1917</div>
+              <h4>Bôn ba qua châu Phi, châu Mỹ (Mỹ) và châu Âu (Anh, Pháp)</h4>
+              <p>Làm nhiều nghề lao động chân tay, khảo sát đời sống công nhân và nhân dân thuộc địa; nghiên cứu Cách mạng tư sản Mỹ (1776) và Pháp (1789).</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Rút ra kết luận: ở đâu cũng có người giàu áp bức và người nghèo bị bóc lột; cách mạng tư sản là cách mạng &quot;chưa đến nơi&quot;.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">18/06/1919</div>
+              <h4>Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles</h4>
+              <p>Với tên gọi mới Nguyễn Ái Quốc, thay mặt nhóm người Việt Nam yêu nước tại Pháp gửi bản yêu sách 8 điểm đòi quyền tự do, dân chủ, bình đẳng.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Tiếng nói chính nghĩa đầu tiên của dân tộc Việt Nam trên diễn đàn quốc tế; đồng thời giúp Người nhận ra không thể trông chờ vào sự ban phát của đế quốc.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">07/1920</div>
+              <h4>Đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và thuộc địa của V.I. Lênin</h4>
+              <p>Đăng trên báo L’Humanité (Nhân đạo) số ra ngày 16 và 17/7/1920.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Tìm thấy con đường cứu nước duy nhất đúng đắn: Con đường cách mạng vô sản — độc lập dân tộc gắn liền với chủ nghĩa xã hội.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">12/1920</div>
+              <h4>Bỏ phiếu gia nhập Quốc tế III và sáng lập Đảng Cộng sản Pháp tại Đại hội Tours</h4>
+              <p>Trở thành một trong những người sáng lập Đảng Cộng sản Pháp và là người cộng sản Việt Nam đầu tiên.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Bước ngoặt quyết định trong cuộc đời hoạt động của Nguyễn Ái Quốc: từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin.</p>
+            </div>
+        </div>
+        <blockquote>
+          <p>“Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng chúng ta!”</p>
+          <cite>— Hồ Chí Minh kể lại cảm xúc khi đọc Luận cương của V.I. Lênin (1920)</cite>
+        </blockquote>
+        <p class="source-link">Trích dẫn: <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Tìm thấy con đường cứu nước ↗</a></p>
+      </section>
+
+      <section class="period-block" id="period-3">
+        <div class="period-header">
+          <span class="mono">1921 – 1930</span>
+          <span class="sep">·</span>
+          <span>Nhà báo cách mạng · Người thầy huấn luyện cán bộ · Người sáng lập Đảng</span>
+        </div>
+        <h3>Chuẩn bị điều kiện thành lập Đảng &amp; Sáng lập Đảng Cộng sản Việt Nam</h3>
+        <p class="lead">Nguyễn Ái Quốc chuẩn bị toàn diện cả về tư tưởng, chính trị và tổ chức thông qua báo chí cách mạng, các tác phẩm lý luận nền tảng và đào tạo đội ngũ cán bộ nòng cốt tại Quảng Châu, dẫn tới sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930.</p>
+        <div class="milestone-grid">
+          
+            <div class="milestone">
+              <div class="mono date">1921 – 1923</div>
+              <h4>Sáng lập Hội Liên hiệp thuộc địa và ra báo Le Paria (Người cùng khổ) tại Pháp</h4>
+              <p>Viết nhiều bài báo sắc bén tố cáo tội ác thực dân và thức tỉnh các dân tộc thuộc địa.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Xây dựng khối đoàn kết chiến đấu giữa vô sản chính quốc và nhân dân thuộc địa.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1923 – 1924</div>
+              <h4>Hoạt động tại Liên Xô, dự Đại hội V Quốc tế Cộng sản</h4>
+              <p>Nghiên cứu sâu sắc lý luận Mác – Lênin và mô hình nhà nước Xô viết; đóng góp quan điểm về vai trò chủ động của cách mạng thuộc địa.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Hoàn thiện hệ thống lý luận cách mạng giải phóng dân tộc.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1925 – 1927</div>
+              <h4>Thành lập Hội Việt Nam Cách mạng Thanh niên &amp; xuất bản Đường Kách mệnh</h4>
+              <p>Tháng 6/1925 tại Quảng Châu lập Hội Việt Nam Cách mạng Thanh niên, ra báo Thanh niên; năm 1925 xuất bản Bản án chế độ thực dân Pháp; năm 1927 xuất bản Đường Kách mệnh.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Chuẩn bị trực tiếp về tư tưởng, chính trị và cán bộ cho việc thành lập Đảng.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">06/01 – 07/02/1930</div>
+              <h4>Chủ trì Hội nghị hợp nhất, thành lập Đảng Cộng sản Việt Nam (03/02/1930)</h4>
+              <p>Hợp nhất Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng (sau đó Đông Dương Cộng sản Liên đoàn gia nhập); thông qua Chính cương vắn tắt, Sách lược vắn tắt.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Chấm dứt hoàn toàn cuộc khủng hoảng đường lối cứu nước kéo dài nhiều thập kỷ; tạo nhân tố hàng đầu quyết định mọi thắng lợi của cách mạng Việt Nam.</p>
+            </div>
+        </div>
+        <blockquote>
+          <p>“Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh... Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy.”</p>
+          <cite>— Nguyễn Ái Quốc — Tác phẩm Đường Kách mệnh (1927)</cite>
+        </blockquote>
+        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tác phẩm Đường Kách mệnh ↗</a></p>
+      </section>
+
+      <section class="period-block" id="period-4">
+        <div class="period-header">
+          <span class="mono">1930 – 1945</span>
+          <span class="sep">·</span>
+          <span>Già Thu · Hồ Chí Minh · Chủ tịch Chính phủ Lâm thời</span>
+        </div>
+        <h3>Trở về Tổ quốc, lãnh đạo Cách mạng Tháng Tám &amp; Khai sinh nước Việt Nam mới</h3>
+        <p class="lead">Vượt qua năm tháng ngục tù khắc nghiệt ở Hồng Kông và Quảng Tây, Người trở về Pác Bó (1941), chuyển hướng chỉ đạo chiến lược đặt giải phóng dân tộc lên hàng đầu, lập Mặt trận Việt Minh, chớp thời cơ lãnh đạo Tổng khởi nghĩa Tháng Tám thắng lợi.</p>
+        <div class="milestone-grid">
+          
+            <div class="milestone">
+              <div class="mono date">28/01/1941</div>
+              <h4>Trở về Tổ quốc qua cột mốc 108 tại Pác Bó (Hà Quảng, Cao Bằng)</h4>
+              <p>Sau 30 năm hoạt động ở nước ngoài, Người về nước trực tiếp chỉ đạo phong trào cách mạng.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Bước ngoặt quan trọng mở ra thời kỳ chuẩn bị trực tiếp cho Tổng khởi nghĩa.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">05/1941</div>
+              <h4>Chủ trì Hội nghị Trung ương 8 &amp; thành lập Mặt trận Việt Minh (19/5/1941)</h4>
+              <p>Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, tạm gác khẩu hiệu cách mạng ruộng đất để tập hợp toàn dân.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Hoàn chỉnh chủ trương chuyển hướng chỉ đạo chiến lược, quy tụ khối đại đoàn kết toàn dân.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1942 – 1944</div>
+              <h4>Viết Nhật ký trong tù &amp; chỉ thị lập Đội Việt Nam Tuyên truyền Giải phóng quân</h4>
+              <p>Dù bị chính quyền Tưởng Giới Thạch giam giữ 14 tháng (1942–1943), Người giữ vững khí tiết; ngày 22/12/1944 chỉ thị thành lập đội quân chủ lực đầu tiên.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Chuẩn bị đồng bộ lực lượng chính trị và lực lượng vũ trang cách mạng.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">08 – 09/1945</div>
+              <h4>Tổng khởi nghĩa Tháng Tám &amp; Tuyên ngôn Độc lập (02/09/1945)</h4>
+              <p>Chủ trì Đại hội Quốc dân Tân Trào phát động Tổng khởi nghĩa; ngày 2/9/1945 đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Lật đổ ách thực dân, phát xít, phong kiến; đưa nhân dân Việt Nam từ thân phận nô lệ thành người làm chủ đất nước.</p>
+            </div>
+        </div>
+        <blockquote>
+          <p>“Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy.”</p>
+          <cite>— Chủ tịch Hồ Chí Minh — Tuyên ngôn Độc lập (02/09/1945)</cite>
+        </blockquote>
+        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tuyên ngôn Độc lập 2/9/1945 ↗</a></p>
+      </section>
+
+      <section class="period-block" id="period-5">
+        <div class="period-header">
+          <span class="mono">1945 – 1969</span>
+          <span class="sep">·</span>
+          <span>Chủ tịch nước Việt Nam Dân chủ Cộng hòa · Chủ tịch Đảng</span>
+        </div>
+        <h3>Lãnh đạo hai cuộc kháng chiến, xây dựng CNXH &amp; Di chúc thiêng liêng</h3>
+        <p class="lead">Người chèo lái con thuyền cách mạng vượt qua tình thế &quot;ngàn cân treo sợi tóc&quot; (1945–1946), lãnh đạo thắng lợi cuộc kháng chiến chống Pháp (1946–1954), đồng thời hoạch định đường lối xây dựng CNXH ở miền Bắc và kháng chiến chống Mỹ, cứu nước ở miền Nam cho đến hơi thở cuối cùng.</p>
+        <div class="milestone-grid">
+          
+            <div class="milestone">
+              <div class="mono date">1945 – 1946</div>
+              <h4>Chống &quot;giặc đói, giặc dốt, giặc ngoại xâm&quot; &amp; sách lược ngoại giao mềm dẻo</h4>
+              <p>Ký Hiệp định Sơ bộ (6/3/1946) và Tạm ước (14/9/1946) để tranh thủ thời gian hòa bình củng cố lực lượng; tổ chức Tổng tuyển cử (6/1/1946).</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Bảo vệ vững chắc chính quyền cách mạng non trẻ trong tình thế hiểm nghèo.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">19/12/1946 – 1954</div>
+              <h4>Lời kêu gọi Toàn quốc kháng chiến &amp; Chiến thắng Điện Biên Phủ (07/05/1954)</h4>
+              <p>Đề ra đường lối kháng chiến toàn dân, toàn diện, trường kỳ, tự lực cánh sinh; trực tiếp chỉ đạo chiến dịch Biên giới (1950) và Điện Biên Phủ (1954).</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Đập tan ý chí xâm lược của thực dân Pháp, mở đầu sự sụp đổ của chủ nghĩa thực dân cũ.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">1954 – 1969</div>
+              <h4>Xây dựng CNXH ở miền Bắc &amp; Kháng chiến chống Mỹ cứu nước</h4>
+              <p>Hoạch định đường lối tiến hành đồng thời hai chiến lược cách mạng ở hai miền; ngày 17/7/1966 ra lời kêu gọi bất hủ khẳng định chân lý &quot;Không có gì quý hơn độc lập, tự do&quot;.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Tạo sức mạnh đại đoàn kết và hậu phương vững chắc cho đại thắng mùa Xuân năm 1975 sau này.</p>
+            </div>
+            <div class="milestone">
+              <div class="mono date">02/09/1969</div>
+              <h4>Chủ tịch Hồ Chí Minh qua đời, để lại Bản Di chúc lịch sử (1965–1969)</h4>
+              <p>Người từ trần lúc 9 giờ 47 phút ngày 2/9/1969 tại Hà Nội, để lại niềm tiếc thương vô hạn cho toàn dân và bạn bè năm châu.</p>
+              <p class="sig"><strong>Ý nghĩa:</strong> Di chúc trở thành cương lĩnh hành động xây dựng đất nước hòa bình, thống nhất, dân chủ và giàu mạnh.</p>
+            </div>
+        </div>
+        <blockquote>
+          <p>“Không có gì quý hơn độc lập, tự do.” — “Điều mong muốn cuối cùng của tôi là: Toàn Đảng, toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới.”</p>
+          <cite>— Chủ tịch Hồ Chí Minh — Lời kêu gọi (17/7/1966) &amp; Di chúc (1969)</cite>
+        </blockquote>
+        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">hochiminh.vn — Di chúc Chủ tịch Hồ Chí Minh ↗</a></p>
+      </section>
+    </section>
+
+    <section class="section" id="van-kien">
+      <div class="meta">Phần III</div>
+      <h2>Tác Phẩm Kinh Điển &amp; Văn Kiện Lịch Sử Trọng Đại</h2>
+      <div class="grid-3">
+      <article class="doc-card">
+        <div class="meta">1919 · TL.1919.VERSAILLES</div>
+        <h4>Bản yêu sách của nhân dân An Nam</h4>
+        <p class="ctx">Gửi tới Hội nghị Hòa bình Versailles (Pháp) ngày 18/06/1919, ký tên Nguyễn Ái Quốc.</p>
+        <p class="excerpt">Gồm 8 điểm đòi chính phủ Pháp thực hiện các quyền tự do, dân chủ, bình đẳng về pháp lý và đại biểu bản xứ tại Nghị viện Pháp cho nhân dân Đông Dương.</p>
+        <p><strong>Giá trị lịch sử:</strong> Làm thức tỉnh dư luận tiến bộ ở Pháp và thế giới; đánh dấu bước trưởng thành nhận thức của Nguyễn Ái Quốc rằng muốn được giải phóng, các dân tộc chỉ có thể trông cậy vào lực lượng của bản thân mình.</p>
+        <p class="source-link"><a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Cuộc đời và sự nghiệp ↗</a></p>
+      </article>
+
+      <article class="doc-card">
+        <div class="meta">1927 · TL.1927.QUANGCHAU</div>
+        <h4>Đường Kách mệnh</h4>
+        <p class="ctx">Tập hợp các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ ở Quảng Châu (1925–1927), do Hội Liên hiệp các dân tộc bị áp bức xuất bản.</p>
+        <p class="excerpt">“Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi.”</p>
+        <p><strong>Giá trị lịch sử:</strong> Đặt nền tảng lý luận cách mạng giải phóng dân tộc theo chủ nghĩa Mác – Lênin đầu tiên tại Việt Nam, xác định rõ lực lượng nòng cốt là công – nông và vai trò lãnh đạo của Đảng.</p>
+        <p class="source-link"><a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tác phẩm Đường Kách mệnh ↗</a></p>
+      </article>
+
+      <article class="doc-card">
+        <div class="meta">1930 · VK.1930.CUONGLINH</div>
+        <h4>Chánh cương vắn tắt &amp; Sách lược vắn tắt</h4>
+        <p class="ctx">Thông qua tại Hội nghị thành lập Đảng Cộng sản Việt Nam đầu năm 1930 (Cửu Long, Hương Cảng).</p>
+        <p class="excerpt">Xác định phương hướng chiến lược của cách mạng Việt Nam là “làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”; giương cao ngọn cờ độc lập dân tộc và ruộng đất dân cày.</p>
+        <p><strong>Giá trị lịch sử:</strong> Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam — kết hợp nhuần nhuyễn vấn đề dân tộc với vấn đề giai cấp, sáng tạo trong tập hợp khối đại đoàn kết toàn dân.</p>
+        <p class="source-link"><a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Văn kiện Đảng 1930 ↗</a></p>
+      </article>
+
+      <article class="doc-card">
+        <div class="meta">1945 · BVQG.1945.BADINH</div>
+        <h4>Tuyên ngôn Độc lập (02/09/1945)</h4>
+        <p class="ctx">Chủ tịch Hồ Chí Minh đọc trước quốc dân đồng bào và thế giới tại Quảng trường Ba Đình (Hà Nội).</p>
+        <p class="excerpt">“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do!”</p>
+        <p><strong>Giá trị lịch sử:</strong> Nâng quyền con người thành quyền dân tộc tự quyết trên cơ sở pháp lý quốc tế; chính thức khai sinh Nhà nước Việt Nam Dân chủ Cộng hòa — nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á.</p>
+        <p class="source-link"><a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tuyên ngôn Độc lập ↗</a></p>
+      </article>
+
+      <article class="doc-card">
+        <div class="meta">1946 · BVQG.1946.KHOINGHIA</div>
+        <h4>Lời kêu gọi Toàn quốc kháng chiến (19/12/1946)</h4>
+        <p class="ctx">Phát đi đêm 19/12/1946 khi thực dân Pháp bội ước, quyết tâm cướp nước ta một lần nữa.</p>
+        <p class="excerpt">“Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ... Ai có súng dùng súng. Ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc.”</p>
+        <p><strong>Giá trị lịch sử:</strong> Hiệu triệu sức mạnh chiến tranh nhân dân toàn dân, toàn diện, khởi đầu cuộc kháng chiến 9 năm thần thánh kết thúc bằng chiến thắng Điện Biên Phủ 1954.</p>
+        <p class="source-link"><a href="https://www.qdnd.vn" target="_blank" rel="noopener noreferrer">qdnd.vn — Tư liệu Toàn quốc kháng chiến ↗</a></p>
+      </article>
+
+      <article class="doc-card">
+        <div class="meta">1969 · BVQG.1969.DICHUC</div>
+        <h4>Di chúc của Chủ tịch Hồ Chí Minh</h4>
+        <p class="ctx">Soạn thảo từ tháng 5/1965 và hoàn thiện đến tháng 5/1969, công bố sau ngày Người từ trần (02/09/1969).</p>
+        <p class="excerpt">“Cuộc kháng chiến chống Mỹ có thể còn kéo dài... Dù khó khăn gian khổ đến mấy, nhân dân ta nhất định sẽ hoàn toàn thắng lợi. Đế quốc Mỹ nhất định phải cút khỏi nước ta. Tổ quốc ta nhất định sẽ thống nhất.”</p>
+        <p><strong>Giá trị lịch sử:</strong> Kết tinh toàn bộ tư tưởng, đạo đức, tầm nhìn chiến lược và tình yêu thương bao la dành cho nhân dân, Đảng, thế hệ trẻ và phong trào tiến bộ thế giới.</p>
+        <p class="source-link"><a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">hochiminh.vn — Di chúc Chủ tịch Hồ Chí Minh ↗</a></p>
+      </article></div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="meta">Phần IV · Đa phương tiện</div>
+      <h2>Phim Tài Liệu Lịch Sử &amp; Âm Nhạc Chủ Đề</h2>
+      <div class="media-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <strong id="videoHeading">Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)</strong>
+          <button id="videoToggleBtn" class="btn" type="button">Tắt trình phát video</button>
+        </div>
+        <div class="video-tabs">
+      <button type="button" class="video-tab active" data-yt="7jHtHsYXpBg" data-title="Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)" data-url="https://www.youtube.com/watch?v=7jHtHsYXpBg">
+        <span>Đài Truyền hình Việt Nam (VTV)</span>
+        <strong>Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)</strong>
+      </button>
+
+      <button type="button" class="video-tab " data-yt="UmOJWcve5tM" data-title="Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 2)" data-url="https://www.youtube.com/watch?v=UmOJWcve5tM">
+        <span>Đài Truyền hình Việt Nam (VTV)</span>
+        <strong>Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 2)</strong>
+      </button>
+
+      <button type="button" class="video-tab " data-yt="OGJAcghrHAM" data-title="Hình của Nước — Tập 1: Người đi tìm hình của Nước" data-url="https://www.youtube.com/watch?v=OGJAcghrHAM">
+        <span>Truyền hình Quốc phòng Việt Nam (QPVN)</span>
+        <strong>Hình của Nước — Tập 1: Người đi tìm hình của Nước</strong>
+      </button>
+
+      <button type="button" class="video-tab " data-yt="wn-7YBvlK4s" data-title="Trung với Đảng, hiếu với dân — Chặng đường cứu nước vĩ đại" data-url="https://www.youtube.com/watch?v=wn-7YBvlK4s">
+        <span>Truyền hình Quốc phòng Việt Nam (QPVN)</span>
+        <strong>Trung với Đảng, hiếu với dân — Chặng đường cứu nước vĩ đại</strong>
+      </button></div>
+        <div id="videoStage">
+          <iframe id="ytFrame" src="https://www.youtube.com/embed/7jHtHsYXpBg?rel=0" allowfullscreen title="Phim tài liệu Hồ Chí Minh"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="on-tap">
+      <div class="meta">Phần V</div>
+      <h2>Trắc Nghiệm Ôn Tập Lịch Sử 12 — Bài 15</h2>
+      <div id="quizRoot"></div>
+    </section>
+
+    <section class="section" id="nguon">
+      <div class="meta">Phần VI · Danh mục tham chiếu</div>
+      <h2>Hệ Thống Nguồn Tài Liệu Chính Thống</h2>
+      <ul>
+      <li>
+        <div class="meta">Cổng Thông tin Hồ Chí Minh · Báo Nhân Dân (Cơ quan Trung ương của Đảng Cộng sản Việt Nam)</div>
+        <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">Trang Thông tin điện tử Hồ Chí Minh — Tiểu sử, Cuộc đời và Sự nghiệp ↗</a>
+        <p>Kho tư liệu chính thống biên niên sự kiện, tiểu sử, tác phẩm và nghiên cứu tư tưởng Hồ Chí Minh.</p>
+      </li>
+
+      <li>
+        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
+        <a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">Di chúc của Chủ tịch Hồ Chí Minh (1965–1969) ↗</a>
+        <p>Toàn văn bản Di chúc lịch sử, bảo vật quốc gia cùng các bài nghiên cứu chuyên sâu.</p>
+      </li>
+
+      <li>
+        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
+        <a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">Tác phẩm Đường Kách mệnh — Nguyễn Ái Quốc (1927) ↗</a>
+        <p>Tư liệu giới thiệu và nội dung cuốn sách tập hợp các bài giảng huấn luyện cán bộ cách mạng tại Quảng Châu.</p>
+      </li>
+
+      <li>
+        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
+        <a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">Tuyên ngôn Độc lập — Áng văn lập quốc vĩ đại (2/9/1945) ↗</a>
+        <p>Phân tích giá trị lịch sử, pháp lý và tư tưởng nhân quyền, quyền dân tộc tự quyết trong Tuyên ngôn Độc lập.</p>
+      </li>
+
+      <li>
+        <div class="meta">Tư liệu Văn kiện Đảng · Cổng Thông tin điện tử Đảng Cộng sản Việt Nam</div>
+        <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">Hệ thống Tư liệu - Văn kiện Đảng Cộng sản Việt Nam ↗</a>
+        <p>Lưu trữ Cương lĩnh chính trị đầu tiên năm 1930, Hồ Chí Minh Toàn tập và Biên niên tiểu sử Chủ tịch Hồ Chí Minh.</p>
+      </li>
+
+      <li>
+        <div class="meta">Bảo tàng Hồ Chí Minh · Bảo tàng Hồ Chí Minh (Bộ Văn hóa, Thể thao và Du lịch)</div>
+        <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer">Bảo tàng Hồ Chí Minh — Lưu trữ Hiện vật &amp; Di sản Quốc gia ↗</a>
+        <p>Giới thiệu hệ thống trưng bày chuyên đề, hiện vật gốc và tư liệu về cuộc đời Chủ tịch Hồ Chí Minh.</p>
+      </li>
+
+      <li>
+        <div class="meta">Báo Chính phủ &amp; Quân đội · Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam</div>
+        <a href="https://baochinhphu.vn" target="_blank" rel="noopener noreferrer">Cổng Thông tin điện tử Chính phủ — Chuyên đề Chủ tịch Hồ Chí Minh &amp; UNESCO ↗</a>
+        <p>Thông tin chính thức về Nghị quyết UNESCO 24C/18.65 năm 1987 tôn vinh Chủ tịch Hồ Chí Minh.</p>
+      </li>
+
+      <li>
+        <div class="meta">Báo Chính phủ &amp; Quân đội · Cơ quan của Quân ủy Trung ương và Bộ Quốc phòng</div>
+        <a href="https://www.qdnd.vn" target="_blank" rel="noopener noreferrer">Báo Quân đội Nhân dân — Tư liệu Lịch sử &amp; Quân sự Hồ Chí Minh ↗</a>
+        <p>Tư liệu về quá trình thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (1944) và hai cuộc kháng chiến.</p>
+      </li></ul>
+    </section>
+  </main>
+
+  <script>
+    // Music Toggle (Web Audio API Pentatonic Synthesis)
+    (function(){
+      var playing = false, ctx = null, timer = null, step = 0;
+      var notes = [293.66,349.23,392,440,523.25,440,392,349.23];
+      var btn = document.getElementById('musicBtn');
+      btn.addEventListener('click', function(){
+        if (!playing) {
+          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume();
+          playing = true;
+          btn.textContent = 'Tắt nhạc nền';
+          timer = setInterval(function(){
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = notes[step % notes.length];
+            g.gain.setValueAtTime(0.001, ctx.currentTime);
+            g.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + 0.9);
+            step++;
+          }, 900);
+        } else {
+          playing = false;
+          clearInterval(timer);
+          btn.textContent = 'Bật nhạc nền';
+        }
+      });
+    })();
+
+    // Video Theater Toggle
+    (function(){
+      var videoOn = true;
+      var stage = document.getElementById('videoStage');
+      var frame = document.getElementById('ytFrame');
+      var heading = document.getElementById('videoHeading');
+      var toggleBtn = document.getElementById('videoToggleBtn');
+      toggleBtn.addEventListener('click', function(){
+        videoOn = !videoOn;
+        stage.classList.toggle('hidden', !videoOn);
+        toggleBtn.textContent = videoOn ? 'Tắt trình phát video' : 'Bật trình phát video';
+      });
+      document.querySelectorAll('.video-tab').forEach(function(tab){
+        tab.addEventListener('click', function(){
+          document.querySelectorAll('.video-tab').forEach(function(t){ t.classList.remove('active'); });
+          tab.classList.add('active');
+          frame.src = 'https://www.youtube.com/embed/' + tab.getAttribute('data-yt') + '?rel=0';
+          heading.textContent = tab.getAttribute('data-title');
+          if (!videoOn) { videoOn = true; stage.classList.remove('hidden'); toggleBtn.textContent = 'Tắt trình phát video'; }
+        });
+      });
+    })();
+
+    // Quiz Renderer
+    (function(){
+      var questions = [{"id":1,"question":"Sự kiện nào đánh dấu Nguyễn Tất Thành bước đầu dấn thân vào hoạt động đấu tranh thực tiễn vì quyền lợi của nhân dân khi còn đang theo học tại Huế?","options":["Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles","Tham gia phong trào chống thuế ở Trung Kỳ năm 1908","Sáng lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu","Soạn thảo Cương lĩnh chính trị đầu tiên của Đảng"],"correctIndex":1,"explanation":"Năm 1908, khi đang học tại Trường Quốc học Huế, Nguyễn Tất Thành đã tham gia phong trào chống thuế ở Trung Kỳ, giúp đồng bào phiên dịch yêu sách với chính quyền thực dân.","sourceRef":"hochiminh.vn — Tiểu sử Chủ tịch Hồ Chí Minh","sourceUrl":"https://hochiminh.vn/cuoc-doi-su-nghiep"},{"id":2,"question":"Điểm mới và khác biệt căn bản nhất trong quyết định ra đi tìm đường cứu nước ngày 05/06/1911 của Nguyễn Tất Thành so với các sĩ phu tiền bối là gì?","options":["Đi sang Nhật Bản để nhờ sự giúp đỡ về vũ khí đánh Pháp","Đi sang phương Tây — ngay sào huyệt của chủ nghĩa thực dân để tìm hiểu thực chất nền văn minh và con đường giải phóng","Vận động triều đình nhà Nguyễn tiến hành cải cách từ bên trên","Tập trung xây dựng căn cứ khởi nghĩa vũ trang ngay tại miền núi phía Bắc"],"correctIndex":1,"explanation":"Trong khi Phan Bội Châu hướng sang Nhật Bản, Phan Châu Trinh chủ trương dựa vào Pháp cải cách, thì Nguyễn Tất Thành quyết định sang phương Tây xem nước Pháp và các nước làm thế nào rồi trở về giúp đồng bào.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":3,"question":"Sự kiện nào vào tháng 7/1920 đã giúp Nguyễn Ái Quốc tìm ra con đường cứu nước đúng đắn cho dân tộc Việt Nam?","options":["Đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin","Thành lập Hội Liên hiệp thuộc địa tại Paris","Gửi Bản yêu sách 8 điểm đến Hội nghị Versailles","Xuất bản tác phẩm Đường Kách mệnh"],"correctIndex":0,"explanation":"Tháng 7/1920, khi đọc Luận cương của V.I. Lênin trên báo L’Humanité, Nguyễn Ái Quốc đã tìm thấy con đường cứu nước đúng đắn: con đường cách mạng vô sản.","sourceRef":"hochiminh.vn — Giai đoạn 1911–1920","sourceUrl":"https://hochiminh.vn/cuoc-doi-su-nghiep"},{"id":4,"question":"Tổ chức nào do Nguyễn Ái Quốc thành lập vào tháng 6/1925 tại Quảng Châu (Trung Quốc) nhằm chuẩn bị trực tiếp về chính trị, tư tưởng và tổ chức cho sự ra đời của Đảng?","options":["Đảng Thanh niên","Mặt trận Việt Minh","Hội Việt Nam Cách mạng Thanh niên","Tân Việt Cách mạng Đảng"],"correctIndex":2,"explanation":"Tháng 6/1925, tại Quảng Châu, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên và xuất bản báo Thanh niên — tổ chức tiền thân trực tiếp của Đảng Cộng sản Việt Nam.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":5,"question":"Tác phẩm nào của Nguyễn Ái Quốc xuất bản năm 1927 đã trở thành cẩm nang lý luận chuẩn bị trực tiếp cho sự thành lập Đảng Cộng sản Việt Nam?","options":["Bản án chế độ thực dân Pháp","Đường Kách mệnh","Nhật ký trong tù","Sửa đổi lối làm việc"],"correctIndex":1,"explanation":"Tác phẩm Đường Kách mệnh (1927) tập hợp các bài giảng của Nguyễn Ái Quốc tại Quảng Châu, trình bày những vấn đề cốt lõi về đường lối, lực lượng và vai trò của Đảng cách mạng.","sourceRef":"hochiminh.vn — Đường Kách mệnh","sourceUrl":"https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415"},{"id":6,"question":"Hội nghị Trung ương lần thứ 8 của Đảng (tháng 5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó có quyết định mang tính bước ngoặt nào?","options":["Phát động ngay cuộc Tổng khởi nghĩa vũ trang toàn quốc trong năm 1941","Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, thành lập Mặt trận Việt Minh","Ký Hiệp định Sơ bộ với đại diện Chính phủ Pháp","Tiến hành cải cách ruộng đất triệt để trên phạm vi cả nước"],"correctIndex":1,"explanation":"Hội nghị Trung ương 8 (5/1941) đặt nhiệm vụ giải phóng dân tộc lên trên hết, tạm gác khẩu hiệu cách mạng ruộng đất và thành lập Mặt trận Việt Minh (19/5/1941) để tập hợp mọi lực lượng yêu nước.","sourceRef":"baotanghochiminh.vn","sourceUrl":"https://baotanghochiminh.vn"},{"id":7,"question":"Trong bản Tuyên ngôn Độc lập (02/09/1945), Chủ tịch Hồ Chí Minh đã trích dẫn bản Tuyên ngôn Độc lập năm 1776 của Mỹ và Tuyên ngôn Nhân quyền và Dân quyền năm 1791 của Pháp nhằm mục đích gì?","options":["Để chứng minh nước Việt Nam chịu ảnh hưởng hoàn toàn của nền văn minh phương Tây","Khẳng định quyền bình đẳng, tự do của mọi dân tộc trên cơ sở chân lý phổ quát được chính tổ tiên họ thừa nhận","Đề nghị Mỹ và Pháp hỗ trợ tài chính xây dựng chính quyền mới","Tổng kết lại quá trình hoạt động báo chí tại Paris năm 1919"],"correctIndex":1,"explanation":"Chủ tịch Hồ Chí Minh dùng chính những giá trị nhân quyền phổ quát (\"gậy ông đập lưng ông\") để nâng quyền con người thành quyền dân tộc tự quyết, bác bỏ luận điệu tái xâm lược của thực dân Pháp.","sourceRef":"hochiminh.vn — Tuyên ngôn Độc lập","sourceUrl":"https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434"},{"id":8,"question":"Từ năm 1954 đến năm 1969, Chủ tịch Hồ Chí Minh cùng Trung ương Đảng đã lãnh đạo nhân dân Việt Nam thực hiện đồng thời hai nhiệm vụ chiến lược nào?","options":["Kháng chiến chống Pháp ở miền Bắc và xây dựng kinh tế thị trường ở miền Nam","Xây dựng chủ nghĩa xã hội ở miền Bắc và tiến hành cách mạng dân tộc dân chủ nhân dân ở miền Nam","Tổng tuyển cử thống nhất đất nước ngay trong năm 1955 và công nghiệp hóa toàn quốc","Giải quyết nạn đói ở miền Bắc và ký kết Hiệp định Genève lần thứ hai"],"correctIndex":1,"explanation":"Sau năm 1954, đất nước tạm thời bị chia cắt làm hai miền: miền Bắc xây dựng chủ nghĩa xã hội làm hậu phương vững chắc; miền Nam tiếp tục cách mạng dân tộc dân chủ nhân dân đánh Mỹ, thống nhất Tổ quốc.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":9,"question":"Năm 1987, tại Khóa họp lần thứ 24 ở Paris, UNESCO đã thông qua Nghị quyết 24C/18.65 tôn vinh Chủ tịch Hồ Chí Minh với danh hiệu nào?","options":["Nhà ngoại giao xuất sắc nhất Đông Nam Á thế kỉ XX","Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam","Nhà giáo dục vĩ đại của phong trào Không liên kết","Kiến trúc sư trưởng của nền hòa bình châu Á"],"correctIndex":1,"explanation":"Nghị quyết số 24C/18.65 (1987) của UNESCO ghi nhận Chủ tịch Hồ Chí Minh là \"Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam\" nhân dịp chuẩn bị kỷ niệm 100 năm ngày sinh của Người (1990).","sourceRef":"baochinhphu.vn — UNESCO tôn vinh Hồ Chí Minh","sourceUrl":"https://baochinhphu.vn"},{"id":10,"question":"Văn kiện lịch sử nào được Chủ tịch Hồ Chí Minh khởi thảo từ năm 1965 đến năm 1969, gửi gắm niềm tin tất thắng và lời căn dặn tâm huyết về xây dựng Đảng và đất nước?","options":["Sửa đổi lối làm việc","Thường thức chính trị","Bản Di chúc","Lời kêu gọi toàn quốc kháng chiến"],"correctIndex":2,"explanation":"Bản Di chúc được Chủ tịch Hồ Chí Minh viết và chỉnh sửa cẩn trọng từ tháng 5/1965 đến tháng 5/1969, là bảo vật quốc gia kết tinh tư tưởng, đạo đức và tình cảm lớn lao của Người.","sourceRef":"hochiminh.vn — Di chúc","sourceUrl":"https://hochiminh.vn/di-chuc"}];
+      var root = document.getElementById('quizRoot');
+      questions.forEach(function(q, qi){
+        var box = document.createElement('div');
+        box.className = 'card';
+        box.style.marginBottom = '1rem';
+        box.innerHTML = '<h4>Câu ' + (qi+1) + ': ' + q.question + '</h4>';
+        var feedback = document.createElement('p');
+        feedback.style.display = 'none';
+        q.options.forEach(function(opt, oi){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quiz-option';
+          b.textContent = opt;
+          b.addEventListener('click', function(){
+            box.querySelectorAll('.quiz-option').forEach(function(el, idx){
+              el.disabled = true;
+              if (idx === q.correctIndex) el.classList.add('correct');
+              else if (idx === oi) el.classList.add('wrong');
+            });
+            feedback.style.display = 'block';
+            feedback.innerHTML = '<strong>Giải thích:</strong> ' + q.explanation + ' (<a href="' + q.sourceUrl + '" target="_blank" rel="noopener noreferrer">' + q.sourceRef + '</a>)';
+          });
+          box.appendChild(b);
+        });
+        box.appendChild(feedback);
+        root.appendChild(box);
+      });
+    })();
+  </script>
+</body>
+</html>
