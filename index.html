@@ -3,618 +3,1290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bài 15: Khái Quát Cuộc Đời Và Sự Nghiệp Của Hồ Chí Minh</title>
+  <title>Hồ Chí Minh — Cuộc Đời, Sự Nghiệp Và Di Sản Thời Đại</title>
+  <meta name="description" content="Triển lãm số và hệ thống tư liệu chính thống về cuộc đời, hành trình tìm đường cứu nước, sự nghiệp cách mạng và di sản Chủ tịch Hồ Chí Minh." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FBF9F5;
       --surface: #F4EFE6;
+      --surface-2: #EBE5D9;
       --border: #DDD5C7;
       --ink: #1C1917;
       --muted: #57534E;
       --accent: #991B1B;
+      --accent-hover: #7F1D1D;
       --bronze: #78350F;
+      --dark-bg: #14110F;
+      --dark-card: #1C1815;
+      --dark-border: #38312B;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
       color: var(--ink);
       font-family: "Lora", Georgia, serif;
       line-height: 1.75;
     }
-    h1, h2, h3, h4 { font-family: "Playfair Display", Georgia, serif; margin-top: 0; }
-    .mono { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; }
+
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", Georgia, serif;
+      margin-top: 0;
+      text-wrap: balance;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Thanh tiến độ đọc trên cùng */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 100;
+    }
+
+    /* Thanh điều hướng */
     header {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: rgba(251, 249, 245, 0.94);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
     }
-    header .brand { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
-    nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
     nav a:hover { color: var(--accent); }
+
     .btn {
-      background: var(--accent); color: #fff; border: none;
-      padding: 0.55rem 1rem; border-radius: 6px; cursor: pointer;
-      font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
     }
+
+    .btn:hover { background: var(--accent-hover); }
+
     .btn-outline {
-      background: transparent; color: var(--ink); border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
-    .hero {
-      padding: 3rem 0 2.5rem;
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
       border-bottom: 1px solid var(--border);
     }
-    .hero h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.15; margin-bottom: 1rem; }
-    .section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
-    .meta { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--bronze); margin-bottom: 0.4rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-    .card, .doc-card, .milestone {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
+
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 0.6rem;
     }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
+    }
+
+    .dropcap::first-letter {
+      font-family: "Playfair Display", serif;
+      font-size: 3.4rem;
+      line-height: 0.85;
+      font-weight: 700;
+      float: left;
+      margin: 0.25rem 0.65rem 0 0;
+      color: var(--accent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-panel {
+      background: linear-gradient(155deg, #211C18 0%, #14110F 100%);
+      color: #F5F5F4;
+      border: 1px solid #3F3832;
+      border-radius: 10px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-quote {
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: #FDE68A;
+      margin: 1rem 0;
+    }
+
+    .anchor-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .anchor-card {
+      background: rgba(244, 239, 230, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .anchor-card .date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .anchor-card h4 {
+      font-size: 1.02rem;
+      margin: 0.35rem 0;
+    }
+
+    .anchor-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #B45309;
+    }
+
     blockquote {
-      margin: 1.25rem 0; padding: 1rem 1.25rem;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      font-style: italic; background: rgba(255,255,255,0.5);
+      margin: 1.25rem 0;
+      padding: 1rem 1.2rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.55);
+      font-style: italic;
     }
-    blockquote cite { display: block; font-style: normal; font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
-    .milestone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
-    .period-block { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px dashed var(--border); }
-    .source-link a { color: var(--accent); font-weight: 600; text-decoration: underline; }
-    .media-box { background: #14110F; color: #F5F5F4; padding: 2rem; border-radius: 10px; }
-    .video-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
-    .video-tab {
-      text-align: left; background: #1F1B18; color: #E7E5E4;
-      border: 1px solid #3F3832; border-radius: 6px; padding: 0.75rem; cursor: pointer;
+
+    blockquote cite {
+      display: block;
+      margin-top: 0.4rem;
+      font-style: normal;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
-    .video-tab.active { border-color: #D97706; background: #29231E; }
-    .video-tab span { display: block; font-size: 0.75rem; color: #A8A29E; }
-    iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 8px; background: #000; }
-    .hidden { display: none; }
+
+    .source-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Tabs giai đoạn */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .period-panel {
+      background: rgba(244, 239, 230, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .milestone {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    /* Bản đồ hải trình */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .map-stage {
+      background: #1B1815;
+      color: #F5F5F4;
+      border: 1px solid #38312B;
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .map-svg-wrap {
+      background: var(--dark-bg);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0.9rem 0;
+    }
+
+    .map-stops {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+    }
+
+    .stop-btn {
+      background: #181512;
+      border: 1px solid var(--dark-border);
+      color: #A8A29E;
+      border-radius: 6px;
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .stop-btn.active {
+      border-color: #F59E0B;
+      background: #2C251F;
+      color: #FEF3C7;
+    }
+
+    /* Không gian Media (Tối) */
+    .theater-section {
+      background: var(--dark-bg);
+      color: #F5F5F4;
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .theater-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .theater-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .video-item {
+      background: #161310;
+      border: 1px solid var(--dark-border);
+      border-radius: 6px;
+      padding: 0.7rem;
+      color: #D6D3D1;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .video-item.active {
+      border-color: #F59E0B;
+      background: #27211C;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 70px;
+      padding: 0.75rem;
+      background: var(--dark-bg);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(to top, #991B1B, #D97706, #FDE68A);
+      border-radius: 3px 3px 0 0;
+      height: 15%;
+      transition: height 0.12s ease;
+    }
+
+    .track-btn {
+      width: 100%;
+      text-align: left;
+      background: #161310;
+      border: 1px solid var(--dark-border);
+      color: #E7E5E4;
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-top: 0.55rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .track-btn.active {
+      border-color: #F59E0B;
+      background: #27211C;
+    }
+
+    /* Trắc nghiệm */
     .quiz-option {
-      display: block; width: 100%; text-align: left; margin-bottom: 0.5rem;
-      padding: 0.75rem 1rem; border-radius: 6px; border: 1px solid var(--border);
-      background: #fff; cursor: pointer; font-family: inherit; font-size: 0.96rem;
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease;
     }
-    .quiz-option.correct { background: #ECFDF5; border-color: #059669; }
-    .quiz-option.wrong { background: #FEF2F2; border-color: #DC2626; }
+
+    .quiz-option:hover:not(:disabled) { border-color: #78350F; }
+    .quiz-option.correct { background: #ECFDF5; border-color: #059669; color: #064E3B; }
+    .quiz-option.wrong { background: #FEF2F2; border-color: #DC2626; color: #7F1D1D; }
+
+    .hidden { display: none !important; }
+
+    footer {
+      background: var(--dark-bg);
+      color: #D6D3D1;
+      padding: 2.75rem 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .map-layout, .theater-grid { grid-template-columns: 1fr; }
+      .anchor-strip { grid-template-columns: repeat(2, 1fr); }
+      .map-stops, .video-list { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .anchor-strip, .map-stops, .video-list { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
   <header>
-    <div class="brand">Hồ Chí Minh · Bài 15</div>
-    <nav>
-      <a href="#boi-canh">Bối cảnh</a>
-      <a href="#tien-trinh">Tiến trình 1890–1969</a>
-      <a href="#van-kien">Văn kiện gốc</a>
-      <a href="#media">Nhạc &amp; Video</a>
-      <a href="#on-tap">Ôn tập</a>
-      <a href="#nguon">Nguồn chính thống</a>
-    </nav>
-    <button id="musicBtn" class="btn" type="button">Bật nhạc nền</button>
+    <div class="header-inner">
+      <a href="#top" class="brand">Hồ Chí Minh · Di Sản Thời Đại</a>
+      <nav aria-label="Điều hướng">
+        <a href="#boi-canh">Bối cảnh</a>
+        <a href="#tien-trinh">Tiến trình 1890–1969</a>
+        <a href="#hai-trinh">Hải trình</a>
+        <a href="#van-kien">Văn kiện gốc</a>
+        <a href="#media">Video &amp; Nhạc</a>
+        <a href="#nguon">Nguồn chính thống</a>
+      </nav>
+      <button type="button" id="headerMusicBtn" class="btn">Bật nhạc nền</button>
+    </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- HERO -->
     <section class="hero">
-      <div class="meta">Lịch sử 12 · Chủ đề 6 · Hồ Chí Minh trong lịch sử Việt Nam</div>
-      <h1>Bài 15: Khái Quát Cuộc Đời Và Sự Nghiệp Của Hồ Chí Minh</h1>
-      <p>Hệ thống tư liệu biên niên, văn kiện lịch sử gốc, trích dẫn chính thống từ Cổng Thông tin Hồ Chí Minh, Văn kiện Đảng Cộng sản Việt Nam, Bảo tàng Hồ Chí Minh và Chính phủ.</p>
-    </section>
+      <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">Bảo tàng Tư liệu Số · Hành trình 1890 – 1969 · Di sản Dân tộc</div>
+            <h1>Hồ Chí Minh: Cuộc Đời, Sự Nghiệp Và Ánh Sáng Thời Đại</h1>
+            <p class="dropcap">
+              Cuộc đời hoạt động cách mạng phong phú, cao đẹp của Chủ tịch Hồ Chí Minh gắn liền với những bước ngoặt vĩ đại của lịch sử dân tộc Việt Nam thế kỉ XX — từ người thanh niên xứ Nghệ rời Bến Nhà Rồng đi tìm hình của Nước đến vị lãnh tụ khai sinh nước Việt Nam Dân chủ Cộng hòa và Danh nhân văn hóa thế giới.
+            </p>
+            <div class="hero-actions">
+              <a href="#tien-trinh" class="btn">Khám phá tiến trình 1890–1969 ↓</a>
+              <button type="button" id="heroMusicBtn" class="btn btn-outline">Bật nhạc chủ đề</button>
+              <a href="#media" class="btn btn-outline">Xem phim tài liệu VTV</a>
+            </div>
+          </div>
 
-    <section class="section" id="boi-canh">
-      <div class="meta">Phần I</div>
-      <h2>Những Yếu Tố Ảnh Hưởng Đến Cuộc Đời Và Sự Nghiệp</h2>
-      <div class="grid-3">
-      <article class="card">
-        <div class="meta">01 · Truyền thống văn hiến và cuộc khủng hoảng đường lối cứu nước</div>
-        <h3>Hoàn cảnh đất nước cuối thế kỉ XIX – đầu thế kỉ XX</h3>
-        <p>Việt Nam có nền văn hiến hàng nghìn năm với lòng yêu nước nồng nàn và tinh thần đoàn kết bất khuất. Từ năm 1858, thực dân Pháp xâm lược và thiết lập ách thống trị thực dân – nửa phong kiến tàn bạo, đẩy nhân dân vào cảnh lầm than.</p>
-        <ul>
-          <li>Truyền thống dân tộc: Lòng yêu nước thiết tha, ý chí quật cường chống ngoại xâm, tinh thần cố kết cộng đồng và đạo lý nhân nghĩa là cội nguồn tinh thần đầu tiên hình thành nhân cách Nguyễn Sinh Cung.</li>
-          <li>Mâu thuẫn xã hội gay gắt: Dưới chính sách khai thác thuộc địa của thực dân Pháp, mâu thuẫn giữa toàn thể dân tộc Việt Nam với đế quốc xâm lược và tay sai ngày càng trở nên quyết liệt.</li>
-          <li>Bế tắc về đường lối: Các phong trào yêu nước theo khuynh hướng phong kiến (phong trào Cần Vương, khởi nghĩa Yên Thế) và khuynh hướng dân chủ tư sản (Phan Bội Châu, Phan Châu Trinh, Việt Nam Quốc dân Đảng) tuy anh dũng nhưng đều thất bại, đặt dân tộc trước yêu cầu cấp thiết phải tìm ra con đường cứu nước mới.</li>
-        </ul>
-        <blockquote>
-          <p>“Lúc bấy giờ tôi ủng hộ Cách mạng Tháng Mười chỉ là theo cảm tính tự nhiên... Tôi chưa hiểu hết tầm quan trọng lịch sử của nó.”</p>
-          <cite>— Hồ Chí Minh — Con đường dẫn tôi đến chủ nghĩa Lênin (1960)</cite>
-        </blockquote>
-        <p class="source-link">Nguồn chính thống: <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Cuộc đời và sự nghiệp ↗</a></p>
-      </article>
-
-      <article class="card">
-        <div class="meta">02 · Vùng đất địa linh nhân kiệt, hiếu học và chuyển biến công nghiệp sớm</div>
-        <h3>Hoàn cảnh quê hương Nghệ An giàu truyền thống</h3>
-        <p>Nghệ An nằm ở vùng Bắc Trung Bộ khắc nghiệt về thiên nhiên nhưng nổi tiếng kiên trung, khoa bảng, giàu làn điệu dân ca ví, giặm thấm đẫm nghĩa tình và sớm tiếp thu luồng tư tưởng tiến bộ đầu thế kỉ XX.</p>
-        <ul>
-          <li>Truyền thống đấu tranh kiên cường: Xứ Nghệ là quê hương của nhiều sĩ phu, thủ lĩnh nghĩa quân chống Pháp tiêu biểu như Phan Đình Phùng, Vương Thúc Mậu, tạo nên bầu không khí yêu nước sục sôi từ thuở thiếu thời của Người.</li>
-          <li>Cái nôi văn hóa dân gian &amp; hiếu học: Vùng đất Nam Đàn – Nghệ An nổi tiếng cần cù, trọng chữ nghĩa và sâu nặng nghĩa tình qua những câu hò, điệu ví, giặm.</li>
-          <li>Tác động kinh tế – xã hội mới: Đầu thế kỉ XX, khu công nghiệp Vinh – Bến Thủy hình thành, thu hút đông đảo công nhân và trí thức tiến bộ, giúp thanh niên xứ Nghệ sớm nhạy bén với thời cuộc.</li>
-        </ul>
-        <blockquote>
-          <p>“Quê hương nghĩa trọng tình cao / Năm mươi năm ấy biết bao nhiêu tình.”</p>
-          <cite>— Chủ tịch Hồ Chí Minh — Lời chúc đồng bào Nghệ An khi về thăm quê (1957)</cite>
-        </blockquote>
-        <p class="source-link">Nguồn chính thống: <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer">baotanghochiminh.vn — Quê hương Nghệ An của Chủ tịch Hồ Chí Minh ↗</a></p>
-      </article>
-
-      <article class="card">
-        <div class="meta">03 · Ảnh hưởng trực tiếp từ thân phụ Nguyễn Sinh Sắc và thân mẫu Hoàng Thị Loan</div>
-        <h3>Hoàn cảnh gia đình nhà nho yêu nước thanh bạch</h3>
-        <p>Sinh ra trong gia đình nhà nho nghèo gốc nông dân tại làng Hoàng Trù (xã Kim Liên, Nam Đàn), Người được nuôi dưỡng trong nếp sống cần cù, nhân hậu, trọng nghĩa khí và lòng thương dân sâu sắc.</p>
-        <ul>
-          <li>Thân phụ Phó bảng Nguyễn Sinh Sắc (1862–1929): Một nhà nho yêu nước có tư tưởng tiến bộ, thường xuyên răn dạy con cái “Vật dĩ quan vi quý” (đừng lấy làm quan làm sang) và nêu cao tinh thần “Thương người lao động, gắn bó với nhân dân”.</li>
-          <li>Thân mẫu Hoàng Thị Loan (1868–1901): Người phụ nữ đảm đang, nhân hậu, dệt vải nuôi chồng ăn học và nuôi dạy các con trong đức tính khiêm nhường, nhẫn nại.</li>
-          <li>Anh chị em cùng chung chí hướng: Chị cả Nguyễn Thị Thanh và anh trai Nguyễn Sinh Khiêm đều sớm tham gia phong trào chống Pháp, chịu nhiều tù đày vì nước, hun đúc thêm quyết tâm cứu nước cho Nguyễn Tất Thành.</li>
-        </ul>
-        <blockquote>
-          <p>“Khi tôi độ mười ba tuổi, lần đầu tiên tôi được nghe ba chữ Pháp: Tự do, Bình đẳng, Bác ái... Tôi rất muốn làm quen với nền văn minh Pháp, muốn xem thử những gì ẩn đằng sau những chữ ấy.”</p>
-          <cite>— Hồ Chí Minh trả lời nhà báo Liên Xô Ô-xíp Man-đen-xtam (1923)</cite>
-        </blockquote>
-        <p class="source-link">Nguồn chính thống: <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Thân thế Chủ tịch Hồ Chí Minh ↗</a></p>
-      </article></div>
-    </section>
-
-    <section class="section" id="tien-trinh">
-      <div class="meta">Phần II</div>
-      <h2>Tiểu Sử Và Tiến Trình Hoạt Động Cách Mạng (1890 – 1969)</h2>
-      
-      <section class="period-block" id="period-1">
-        <div class="period-header">
-          <span class="mono">1890 – 1911</span>
-          <span class="sep">·</span>
-          <span>Nguyễn Sinh Cung · Nguyễn Tất Thành · Văn Ba</span>
+          <aside class="hero-panel">
+            <div>
+              <div class="mono" style="font-size:0.75rem; color:#F59E0B; letter-spacing:0.1em; text-transform:uppercase;">
+                Tuyên ngôn Lập quốc · 02/09/1945
+              </div>
+              <p class="hero-quote">
+                “Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập.”
+              </p>
+            </div>
+            <div style="border-top:1px solid #3F3832; padding-top:1rem; font-size:0.85rem; color:#D6D3D1;">
+              Toàn bộ tư liệu trên trang đều đối chiếu và gắn đường dẫn trực tiếp tới
+              <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer" style="color:#FDE68A;">hochiminh.vn</a>,
+              <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer" style="color:#FDE68A;">tulieuvankien.dangcongsan.vn</a> và
+              <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer" style="color:#FDE68A;">baotanghochiminh.vn</a>.
+            </div>
+          </aside>
         </div>
-        <h3>Thời niên thiếu &amp; Quyết định ra đi tìm đường cứu nước</h3>
-        <p class="lead">Từ cậu bé Nguyễn Sinh Cung ở Làng Sen đến chàng thanh niên Nguyễn Tất Thành học tại Huế, tham gia phong trào chống thuế Trung Kỳ (1908), dạy học tại Trường Dục Thanh (Phan Thiết) và đưa ra quyết định lịch sử sang phương Tây tìm con đường mới cho dân tộc.</p>
-        <div class="milestone-grid">
-          
-            <div class="milestone">
-              <div class="mono date">19/05/1890</div>
-              <h4>Chào đời tại làng Hoàng Trù, xã Kim Liên, Nam Đàn, Nghệ An</h4>
-              <p>Sinh ra trong gia đình nhà nho yêu nước thanh bạch; tuổi thơ gắn bó với làng Hoàng Trù, Làng Sen và kinh đô Huế.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Khởi đầu nhân cách gắn bó mật thiết với nhân dân lao động.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1908</div>
-              <h4>Tham gia phong trào chống thuế ở Trung Kỳ tại Huế</h4>
-              <p>Khi đang học tại Trường Quốc học Huế, Nguyễn Tất Thành tham gia phiên dịch giúp đồng bào nông dân biểu tình đòi giảm sưu thuế.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Bước đầu dấn thân vào hoạt động chính trị chống thực dân.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1910</div>
-              <h4>Dạy học tại Trường Dục Thanh (Phan Thiết)</h4>
-              <p>Giảng dạy quốc văn, Hán văn và thể dục, truyền bá tinh thần yêu nước cho học sinh trước khi vào Sài Gòn.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Khẳng định nhân cách nhà giáo mẫu mực và sự trăn trở về vận mệnh dân tộc.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">05/06/1911</div>
-              <h4>Rời Bến cảng Nhà Rồng (Sài Gòn) ra đi tìm đường cứu nước</h4>
-              <p>Với tên gọi Văn Ba, xin làm phụ bếp trên tàu buôn Pháp Amiral Latouche-Tréville hướng sang phương Tây.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Khởi đầu hành trình 30 năm tìm đường cứu nước với hướng đi hoàn toàn mới so với các bậc tiền bối.</p>
-            </div>
-        </div>
-        <blockquote>
-          <p>“Tôi muốn đi ra ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta.”</p>
-          <cite>— Lời nói của Nguyễn Tất Thành với người bạn Lê (tại Sài Gòn, 1911)</cite>
-        </blockquote>
-        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Giai đoạn 1890–1911 ↗</a></p>
-      </section>
 
-      <section class="period-block" id="period-2">
-        <div class="period-header">
-          <span class="mono">1911 – 1920</span>
-          <span class="sep">·</span>
-          <span>Nguyễn Ái Quốc (từ 1919)</span>
-        </div>
-        <h3>Hành trình khảo sát thế giới &amp; Tìm thấy con đường cứu nước</h3>
-        <p class="lead">Qua gần 10 năm bôn ba qua các châu lục (Á, Âu, Phi, Mỹ), vừa lao động kiếm sống vừa nghiên cứu thực tiễn các cuộc cách mạng tư sản, Người nhận ra bản chất chung của chủ nghĩa thực dân và tìm thấy chân lý cứu nước ở chủ nghĩa Mác – Lênin.</p>
-        <div class="milestone-grid">
-          
-            <div class="milestone">
-              <div class="mono date">1911 – 1917</div>
-              <h4>Bôn ba qua châu Phi, châu Mỹ (Mỹ) và châu Âu (Anh, Pháp)</h4>
-              <p>Làm nhiều nghề lao động chân tay, khảo sát đời sống công nhân và nhân dân thuộc địa; nghiên cứu Cách mạng tư sản Mỹ (1776) và Pháp (1789).</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Rút ra kết luận: ở đâu cũng có người giàu áp bức và người nghèo bị bóc lột; cách mạng tư sản là cách mạng &quot;chưa đến nơi&quot;.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">18/06/1919</div>
-              <h4>Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles</h4>
-              <p>Với tên gọi mới Nguyễn Ái Quốc, thay mặt nhóm người Việt Nam yêu nước tại Pháp gửi bản yêu sách 8 điểm đòi quyền tự do, dân chủ, bình đẳng.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Tiếng nói chính nghĩa đầu tiên của dân tộc Việt Nam trên diễn đàn quốc tế; đồng thời giúp Người nhận ra không thể trông chờ vào sự ban phát của đế quốc.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">07/1920</div>
-              <h4>Đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và thuộc địa của V.I. Lênin</h4>
-              <p>Đăng trên báo L’Humanité (Nhân đạo) số ra ngày 16 và 17/7/1920.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Tìm thấy con đường cứu nước duy nhất đúng đắn: Con đường cách mạng vô sản — độc lập dân tộc gắn liền với chủ nghĩa xã hội.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">12/1920</div>
-              <h4>Bỏ phiếu gia nhập Quốc tế III và sáng lập Đảng Cộng sản Pháp tại Đại hội Tours</h4>
-              <p>Trở thành một trong những người sáng lập Đảng Cộng sản Pháp và là người cộng sản Việt Nam đầu tiên.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Bước ngoặt quyết định trong cuộc đời hoạt động của Nguyễn Ái Quốc: từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin.</p>
-            </div>
-        </div>
-        <blockquote>
-          <p>“Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng chúng ta!”</p>
-          <cite>— Hồ Chí Minh kể lại cảm xúc khi đọc Luận cương của V.I. Lênin (1920)</cite>
-        </blockquote>
-        <p class="source-link">Trích dẫn: <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Tìm thấy con đường cứu nước ↗</a></p>
-      </section>
-
-      <section class="period-block" id="period-3">
-        <div class="period-header">
-          <span class="mono">1921 – 1930</span>
-          <span class="sep">·</span>
-          <span>Nhà báo cách mạng · Người thầy huấn luyện cán bộ · Người sáng lập Đảng</span>
-        </div>
-        <h3>Chuẩn bị điều kiện thành lập Đảng &amp; Sáng lập Đảng Cộng sản Việt Nam</h3>
-        <p class="lead">Nguyễn Ái Quốc chuẩn bị toàn diện cả về tư tưởng, chính trị và tổ chức thông qua báo chí cách mạng, các tác phẩm lý luận nền tảng và đào tạo đội ngũ cán bộ nòng cốt tại Quảng Châu, dẫn tới sự ra đời của Đảng Cộng sản Việt Nam đầu năm 1930.</p>
-        <div class="milestone-grid">
-          
-            <div class="milestone">
-              <div class="mono date">1921 – 1923</div>
-              <h4>Sáng lập Hội Liên hiệp thuộc địa và ra báo Le Paria (Người cùng khổ) tại Pháp</h4>
-              <p>Viết nhiều bài báo sắc bén tố cáo tội ác thực dân và thức tỉnh các dân tộc thuộc địa.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Xây dựng khối đoàn kết chiến đấu giữa vô sản chính quốc và nhân dân thuộc địa.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1923 – 1924</div>
-              <h4>Hoạt động tại Liên Xô, dự Đại hội V Quốc tế Cộng sản</h4>
-              <p>Nghiên cứu sâu sắc lý luận Mác – Lênin và mô hình nhà nước Xô viết; đóng góp quan điểm về vai trò chủ động của cách mạng thuộc địa.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Hoàn thiện hệ thống lý luận cách mạng giải phóng dân tộc.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1925 – 1927</div>
-              <h4>Thành lập Hội Việt Nam Cách mạng Thanh niên &amp; xuất bản Đường Kách mệnh</h4>
-              <p>Tháng 6/1925 tại Quảng Châu lập Hội Việt Nam Cách mạng Thanh niên, ra báo Thanh niên; năm 1925 xuất bản Bản án chế độ thực dân Pháp; năm 1927 xuất bản Đường Kách mệnh.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Chuẩn bị trực tiếp về tư tưởng, chính trị và cán bộ cho việc thành lập Đảng.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">06/01 – 07/02/1930</div>
-              <h4>Chủ trì Hội nghị hợp nhất, thành lập Đảng Cộng sản Việt Nam (03/02/1930)</h4>
-              <p>Hợp nhất Đông Dương Cộng sản Đảng, An Nam Cộng sản Đảng (sau đó Đông Dương Cộng sản Liên đoàn gia nhập); thông qua Chính cương vắn tắt, Sách lược vắn tắt.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Chấm dứt hoàn toàn cuộc khủng hoảng đường lối cứu nước kéo dài nhiều thập kỷ; tạo nhân tố hàng đầu quyết định mọi thắng lợi của cách mạng Việt Nam.</p>
-            </div>
-        </div>
-        <blockquote>
-          <p>“Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh... Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy.”</p>
-          <cite>— Nguyễn Ái Quốc — Tác phẩm Đường Kách mệnh (1927)</cite>
-        </blockquote>
-        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tác phẩm Đường Kách mệnh ↗</a></p>
-      </section>
-
-      <section class="period-block" id="period-4">
-        <div class="period-header">
-          <span class="mono">1930 – 1945</span>
-          <span class="sep">·</span>
-          <span>Già Thu · Hồ Chí Minh · Chủ tịch Chính phủ Lâm thời</span>
-        </div>
-        <h3>Trở về Tổ quốc, lãnh đạo Cách mạng Tháng Tám &amp; Khai sinh nước Việt Nam mới</h3>
-        <p class="lead">Vượt qua năm tháng ngục tù khắc nghiệt ở Hồng Kông và Quảng Tây, Người trở về Pác Bó (1941), chuyển hướng chỉ đạo chiến lược đặt giải phóng dân tộc lên hàng đầu, lập Mặt trận Việt Minh, chớp thời cơ lãnh đạo Tổng khởi nghĩa Tháng Tám thắng lợi.</p>
-        <div class="milestone-grid">
-          
-            <div class="milestone">
-              <div class="mono date">28/01/1941</div>
-              <h4>Trở về Tổ quốc qua cột mốc 108 tại Pác Bó (Hà Quảng, Cao Bằng)</h4>
-              <p>Sau 30 năm hoạt động ở nước ngoài, Người về nước trực tiếp chỉ đạo phong trào cách mạng.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Bước ngoặt quan trọng mở ra thời kỳ chuẩn bị trực tiếp cho Tổng khởi nghĩa.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">05/1941</div>
-              <h4>Chủ trì Hội nghị Trung ương 8 &amp; thành lập Mặt trận Việt Minh (19/5/1941)</h4>
-              <p>Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, tạm gác khẩu hiệu cách mạng ruộng đất để tập hợp toàn dân.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Hoàn chỉnh chủ trương chuyển hướng chỉ đạo chiến lược, quy tụ khối đại đoàn kết toàn dân.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1942 – 1944</div>
-              <h4>Viết Nhật ký trong tù &amp; chỉ thị lập Đội Việt Nam Tuyên truyền Giải phóng quân</h4>
-              <p>Dù bị chính quyền Tưởng Giới Thạch giam giữ 14 tháng (1942–1943), Người giữ vững khí tiết; ngày 22/12/1944 chỉ thị thành lập đội quân chủ lực đầu tiên.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Chuẩn bị đồng bộ lực lượng chính trị và lực lượng vũ trang cách mạng.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">08 – 09/1945</div>
-              <h4>Tổng khởi nghĩa Tháng Tám &amp; Tuyên ngôn Độc lập (02/09/1945)</h4>
-              <p>Chủ trì Đại hội Quốc dân Tân Trào phát động Tổng khởi nghĩa; ngày 2/9/1945 đọc Tuyên ngôn Độc lập tại Ba Đình, khai sinh nước Việt Nam Dân chủ Cộng hòa.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Lật đổ ách thực dân, phát xít, phong kiến; đưa nhân dân Việt Nam từ thân phận nô lệ thành người làm chủ đất nước.</p>
-            </div>
-        </div>
-        <blockquote>
-          <p>“Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy.”</p>
-          <cite>— Chủ tịch Hồ Chí Minh — Tuyên ngôn Độc lập (02/09/1945)</cite>
-        </blockquote>
-        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tuyên ngôn Độc lập 2/9/1945 ↗</a></p>
-      </section>
-
-      <section class="period-block" id="period-5">
-        <div class="period-header">
-          <span class="mono">1945 – 1969</span>
-          <span class="sep">·</span>
-          <span>Chủ tịch nước Việt Nam Dân chủ Cộng hòa · Chủ tịch Đảng</span>
-        </div>
-        <h3>Lãnh đạo hai cuộc kháng chiến, xây dựng CNXH &amp; Di chúc thiêng liêng</h3>
-        <p class="lead">Người chèo lái con thuyền cách mạng vượt qua tình thế &quot;ngàn cân treo sợi tóc&quot; (1945–1946), lãnh đạo thắng lợi cuộc kháng chiến chống Pháp (1946–1954), đồng thời hoạch định đường lối xây dựng CNXH ở miền Bắc và kháng chiến chống Mỹ, cứu nước ở miền Nam cho đến hơi thở cuối cùng.</p>
-        <div class="milestone-grid">
-          
-            <div class="milestone">
-              <div class="mono date">1945 – 1946</div>
-              <h4>Chống &quot;giặc đói, giặc dốt, giặc ngoại xâm&quot; &amp; sách lược ngoại giao mềm dẻo</h4>
-              <p>Ký Hiệp định Sơ bộ (6/3/1946) và Tạm ước (14/9/1946) để tranh thủ thời gian hòa bình củng cố lực lượng; tổ chức Tổng tuyển cử (6/1/1946).</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Bảo vệ vững chắc chính quyền cách mạng non trẻ trong tình thế hiểm nghèo.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">19/12/1946 – 1954</div>
-              <h4>Lời kêu gọi Toàn quốc kháng chiến &amp; Chiến thắng Điện Biên Phủ (07/05/1954)</h4>
-              <p>Đề ra đường lối kháng chiến toàn dân, toàn diện, trường kỳ, tự lực cánh sinh; trực tiếp chỉ đạo chiến dịch Biên giới (1950) và Điện Biên Phủ (1954).</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Đập tan ý chí xâm lược của thực dân Pháp, mở đầu sự sụp đổ của chủ nghĩa thực dân cũ.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">1954 – 1969</div>
-              <h4>Xây dựng CNXH ở miền Bắc &amp; Kháng chiến chống Mỹ cứu nước</h4>
-              <p>Hoạch định đường lối tiến hành đồng thời hai chiến lược cách mạng ở hai miền; ngày 17/7/1966 ra lời kêu gọi bất hủ khẳng định chân lý &quot;Không có gì quý hơn độc lập, tự do&quot;.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Tạo sức mạnh đại đoàn kết và hậu phương vững chắc cho đại thắng mùa Xuân năm 1975 sau này.</p>
-            </div>
-            <div class="milestone">
-              <div class="mono date">02/09/1969</div>
-              <h4>Chủ tịch Hồ Chí Minh qua đời, để lại Bản Di chúc lịch sử (1965–1969)</h4>
-              <p>Người từ trần lúc 9 giờ 47 phút ngày 2/9/1969 tại Hà Nội, để lại niềm tiếc thương vô hạn cho toàn dân và bạn bè năm châu.</p>
-              <p class="sig"><strong>Ý nghĩa:</strong> Di chúc trở thành cương lĩnh hành động xây dựng đất nước hòa bình, thống nhất, dân chủ và giàu mạnh.</p>
-            </div>
-        </div>
-        <blockquote>
-          <p>“Không có gì quý hơn độc lập, tự do.” — “Điều mong muốn cuối cùng của tôi là: Toàn Đảng, toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới.”</p>
-          <cite>— Chủ tịch Hồ Chí Minh — Lời kêu gọi (17/7/1966) &amp; Di chúc (1969)</cite>
-        </blockquote>
-        <p class="source-link">Trích dẫn: <a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">hochiminh.vn — Di chúc Chủ tịch Hồ Chí Minh ↗</a></p>
-      </section>
-    </section>
-
-    <section class="section" id="van-kien">
-      <div class="meta">Phần III</div>
-      <h2>Tác Phẩm Kinh Điển &amp; Văn Kiện Lịch Sử Trọng Đại</h2>
-      <div class="grid-3">
-      <article class="doc-card">
-        <div class="meta">1919 · TL.1919.VERSAILLES</div>
-        <h4>Bản yêu sách của nhân dân An Nam</h4>
-        <p class="ctx">Gửi tới Hội nghị Hòa bình Versailles (Pháp) ngày 18/06/1919, ký tên Nguyễn Ái Quốc.</p>
-        <p class="excerpt">Gồm 8 điểm đòi chính phủ Pháp thực hiện các quyền tự do, dân chủ, bình đẳng về pháp lý và đại biểu bản xứ tại Nghị viện Pháp cho nhân dân Đông Dương.</p>
-        <p><strong>Giá trị lịch sử:</strong> Làm thức tỉnh dư luận tiến bộ ở Pháp và thế giới; đánh dấu bước trưởng thành nhận thức của Nguyễn Ái Quốc rằng muốn được giải phóng, các dân tộc chỉ có thể trông cậy vào lực lượng của bản thân mình.</p>
-        <p class="source-link"><a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">hochiminh.vn — Cuộc đời và sự nghiệp ↗</a></p>
-      </article>
-
-      <article class="doc-card">
-        <div class="meta">1927 · TL.1927.QUANGCHAU</div>
-        <h4>Đường Kách mệnh</h4>
-        <p class="ctx">Tập hợp các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ ở Quảng Châu (1925–1927), do Hội Liên hiệp các dân tộc bị áp bức xuất bản.</p>
-        <p class="excerpt">“Cách mệnh trước hết phải có cái gì? Trước hết phải có đảng cách mệnh, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi.”</p>
-        <p><strong>Giá trị lịch sử:</strong> Đặt nền tảng lý luận cách mạng giải phóng dân tộc theo chủ nghĩa Mác – Lênin đầu tiên tại Việt Nam, xác định rõ lực lượng nòng cốt là công – nông và vai trò lãnh đạo của Đảng.</p>
-        <p class="source-link"><a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tác phẩm Đường Kách mệnh ↗</a></p>
-      </article>
-
-      <article class="doc-card">
-        <div class="meta">1930 · VK.1930.CUONGLINH</div>
-        <h4>Chánh cương vắn tắt &amp; Sách lược vắn tắt</h4>
-        <p class="ctx">Thông qua tại Hội nghị thành lập Đảng Cộng sản Việt Nam đầu năm 1930 (Cửu Long, Hương Cảng).</p>
-        <p class="excerpt">Xác định phương hướng chiến lược của cách mạng Việt Nam là “làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”; giương cao ngọn cờ độc lập dân tộc và ruộng đất dân cày.</p>
-        <p><strong>Giá trị lịch sử:</strong> Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam — kết hợp nhuần nhuyễn vấn đề dân tộc với vấn đề giai cấp, sáng tạo trong tập hợp khối đại đoàn kết toàn dân.</p>
-        <p class="source-link"><a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">tulieuvankien.dangcongsan.vn — Văn kiện Đảng 1930 ↗</a></p>
-      </article>
-
-      <article class="doc-card">
-        <div class="meta">1945 · BVQG.1945.BADINH</div>
-        <h4>Tuyên ngôn Độc lập (02/09/1945)</h4>
-        <p class="ctx">Chủ tịch Hồ Chí Minh đọc trước quốc dân đồng bào và thế giới tại Quảng trường Ba Đình (Hà Nội).</p>
-        <p class="excerpt">“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do!”</p>
-        <p><strong>Giá trị lịch sử:</strong> Nâng quyền con người thành quyền dân tộc tự quyết trên cơ sở pháp lý quốc tế; chính thức khai sinh Nhà nước Việt Nam Dân chủ Cộng hòa — nhà nước dân chủ nhân dân đầu tiên ở Đông Nam Á.</p>
-        <p class="source-link"><a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">hochiminh.vn — Tuyên ngôn Độc lập ↗</a></p>
-      </article>
-
-      <article class="doc-card">
-        <div class="meta">1946 · BVQG.1946.KHOINGHIA</div>
-        <h4>Lời kêu gọi Toàn quốc kháng chiến (19/12/1946)</h4>
-        <p class="ctx">Phát đi đêm 19/12/1946 khi thực dân Pháp bội ước, quyết tâm cướp nước ta một lần nữa.</p>
-        <p class="excerpt">“Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ... Ai có súng dùng súng. Ai có gươm dùng gươm, không có gươm thì dùng cuốc, thuổng, gậy gộc.”</p>
-        <p><strong>Giá trị lịch sử:</strong> Hiệu triệu sức mạnh chiến tranh nhân dân toàn dân, toàn diện, khởi đầu cuộc kháng chiến 9 năm thần thánh kết thúc bằng chiến thắng Điện Biên Phủ 1954.</p>
-        <p class="source-link"><a href="https://www.qdnd.vn" target="_blank" rel="noopener noreferrer">qdnd.vn — Tư liệu Toàn quốc kháng chiến ↗</a></p>
-      </article>
-
-      <article class="doc-card">
-        <div class="meta">1969 · BVQG.1969.DICHUC</div>
-        <h4>Di chúc của Chủ tịch Hồ Chí Minh</h4>
-        <p class="ctx">Soạn thảo từ tháng 5/1965 và hoàn thiện đến tháng 5/1969, công bố sau ngày Người từ trần (02/09/1969).</p>
-        <p class="excerpt">“Cuộc kháng chiến chống Mỹ có thể còn kéo dài... Dù khó khăn gian khổ đến mấy, nhân dân ta nhất định sẽ hoàn toàn thắng lợi. Đế quốc Mỹ nhất định phải cút khỏi nước ta. Tổ quốc ta nhất định sẽ thống nhất.”</p>
-        <p><strong>Giá trị lịch sử:</strong> Kết tinh toàn bộ tư tưởng, đạo đức, tầm nhìn chiến lược và tình yêu thương bao la dành cho nhân dân, Đảng, thế hệ trẻ và phong trào tiến bộ thế giới.</p>
-        <p class="source-link"><a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">hochiminh.vn — Di chúc Chủ tịch Hồ Chí Minh ↗</a></p>
-      </article></div>
-    </section>
-
-    <section class="section" id="media">
-      <div class="meta">Phần IV · Đa phương tiện</div>
-      <h2>Phim Tài Liệu Lịch Sử &amp; Âm Nhạc Chủ Đề</h2>
-      <div class="media-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
-          <strong id="videoHeading">Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)</strong>
-          <button id="videoToggleBtn" class="btn" type="button">Tắt trình phát video</button>
-        </div>
-        <div class="video-tabs">
-      <button type="button" class="video-tab active" data-yt="7jHtHsYXpBg" data-title="Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)" data-url="https://www.youtube.com/watch?v=7jHtHsYXpBg">
-        <span>Đài Truyền hình Việt Nam (VTV)</span>
-        <strong>Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)</strong>
-      </button>
-
-      <button type="button" class="video-tab " data-yt="UmOJWcve5tM" data-title="Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 2)" data-url="https://www.youtube.com/watch?v=UmOJWcve5tM">
-        <span>Đài Truyền hình Việt Nam (VTV)</span>
-        <strong>Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 2)</strong>
-      </button>
-
-      <button type="button" class="video-tab " data-yt="OGJAcghrHAM" data-title="Hình của Nước — Tập 1: Người đi tìm hình của Nước" data-url="https://www.youtube.com/watch?v=OGJAcghrHAM">
-        <span>Truyền hình Quốc phòng Việt Nam (QPVN)</span>
-        <strong>Hình của Nước — Tập 1: Người đi tìm hình của Nước</strong>
-      </button>
-
-      <button type="button" class="video-tab " data-yt="wn-7YBvlK4s" data-title="Trung với Đảng, hiếu với dân — Chặng đường cứu nước vĩ đại" data-url="https://www.youtube.com/watch?v=wn-7YBvlK4s">
-        <span>Truyền hình Quốc phòng Việt Nam (QPVN)</span>
-        <strong>Trung với Đảng, hiếu với dân — Chặng đường cứu nước vĩ đại</strong>
-      </button></div>
-        <div id="videoStage">
-          <iframe id="ytFrame" src="https://www.youtube.com/embed/7jHtHsYXpBg?rel=0" allowfullscreen title="Phim tài liệu Hồ Chí Minh"></iframe>
+        <div class="anchor-strip">
+          <div class="anchor-card">
+            <div class="date">19/05/1890</div>
+            <h4>Làng Hoàng Trù, Kim Liên</h4>
+            <p>Chào đời trong gia đình nhà nho yêu nước tại Nam Đàn, Nghệ An.</p>
+          </div>
+          <div class="anchor-card">
+            <div class="date">05/06/1911</div>
+            <h4>Bến cảng Nhà Rồng</h4>
+            <p>Rời Tổ quốc sang phương Tây mở đầu hành trình 30 năm tìm đường cứu nước.</p>
+          </div>
+          <div class="anchor-card">
+            <div class="date">03/02/1930</div>
+            <h4>Thành lập Đảng Cộng sản Việt Nam</h4>
+            <p>Hợp nhất các tổ chức cộng sản, thông qua Cương lĩnh chính trị đầu tiên.</p>
+          </div>
+          <div class="anchor-card">
+            <div class="date">02/09/1945</div>
+            <h4>Tuyên ngôn Độc lập</h4>
+            <p>Khai sinh nước Việt Nam Dân chủ Cộng hòa tại Quảng trường Ba Đình.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="on-tap">
-      <div class="meta">Phần V</div>
-      <h2>Trắc Nghiệm Ôn Tập Lịch Sử 12 — Bài 15</h2>
-      <div id="quizRoot"></div>
+    <!-- PHẦN I: BỐI CẢNH & YẾU TỐ ẢNH HƯỞNG -->
+    <section class="section" id="boi-canh">
+      <div class="container">
+        <div class="kicker">Phần I · Cơ sở hình thành nhân cách &amp; chí hướng</div>
+        <h2 style="font-size:2.15rem; margin-bottom:2rem;">Những Yếu Tố Ảnh Hưởng Đến Cuộc Đời Và Sự Nghiệp</h2>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="kicker">01 · Hoàn cảnh đất nước</div>
+              <h3>Truyền thống văn hiến &amp; Khủng hoảng đường lối</h3>
+              <p>Từ năm 1858, thực dân Pháp xâm lược và áp đặt ách thống trị thực dân – nửa phong kiến. Cuối thế kỉ XIX – đầu thế kỉ XX, các phong trào Cần Vương, Yên Thế, Đông Du, Duy Tân lần lượt thất bại, đặt ra yêu cầu bức thiết tìm con đường cứu nước mới.</p>
+              <blockquote>
+                “Lúc bấy giờ tôi ủng hộ Cách mạng Tháng Mười chỉ là theo cảm tính tự nhiên...”
+                <cite>— Hồ Chí Minh, Con đường dẫn tôi đến chủ nghĩa Lênin (1960)</cite>
+              </blockquote>
+            </div>
+            <a class="source-link" href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">Nguồn: hochiminh.vn ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="kicker">02 · Hoàn cảnh quê hương</div>
+              <h3>Xứ Nghệ hiếu học, kiên trung</h3>
+              <p>Nghệ An là vùng đất địa linh nhân kiệt, giàu truyền thống đấu tranh chống ngoại xâm (khởi nghĩa Phan Đình Phùng, Vương Thúc Mậu) và sâu nặng nghĩa tình qua làn điệu ví, giặm. Đầu thế kỉ XX, trung tâm công nghiệp Vinh – Bến Thủy giúp thanh niên tiếp thu sớm tư tưởng tiến bộ.</p>
+              <blockquote>
+                “Quê hương nghĩa trọng tình cao / Năm mươi năm ấy biết bao nhiêu tình.”
+                <cite>— Chủ tịch Hồ Chí Minh thăm quê hương Nghệ An (1957)</cite>
+              </blockquote>
+            </div>
+            <a class="source-link" href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer">Nguồn: baotanghochiminh.vn ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="kicker">03 · Hoàn cảnh gia đình</div>
+              <h3>Gia đình nhà nho yêu nước thanh bạch</h3>
+              <p>Thân phụ Phó bảng Nguyễn Sinh Sắc giàu tư tưởng thương dân, không màng danh lợi; thân mẫu Hoàng Thị Loan nhân hậu, tần tảo; chị Nguyễn Thị Thanh và anh Nguyễn Sinh Khiêm đều tham gia hoạt động yêu nước, hun đúc nhân cách và chí lớn cho Nguyễn Tất Thành.</p>
+              <blockquote>
+                “Khi tôi độ mười ba tuổi, lần đầu tiên tôi được nghe ba chữ Pháp: Tự do, Bình đẳng, Bác ái...”
+                <cite>— Trả lời nhà báo Liên Xô Ô-xíp Man-đen-xtam (1923)</cite>
+              </blockquote>
+            </div>
+            <a class="source-link" href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">Nguồn: tulieuvankien.dangcongsan.vn ↗</a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="nguon">
-      <div class="meta">Phần VI · Danh mục tham chiếu</div>
-      <h2>Hệ Thống Nguồn Tài Liệu Chính Thống</h2>
-      <ul>
-      <li>
-        <div class="meta">Cổng Thông tin Hồ Chí Minh · Báo Nhân Dân (Cơ quan Trung ương của Đảng Cộng sản Việt Nam)</div>
-        <a href="https://hochiminh.vn/cuoc-doi-su-nghiep" target="_blank" rel="noopener noreferrer">Trang Thông tin điện tử Hồ Chí Minh — Tiểu sử, Cuộc đời và Sự nghiệp ↗</a>
-        <p>Kho tư liệu chính thống biên niên sự kiện, tiểu sử, tác phẩm và nghiên cứu tư tưởng Hồ Chí Minh.</p>
-      </li>
+    <!-- PHẦN II: TIẾN TRÌNH CÁCH MẠNG 1890-1969 -->
+    <section class="section" id="tien-trinh">
+      <div class="container">
+        <div class="kicker">Phần II · Biên niên sự nghiệp cách mạng</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.5rem;">Tiến Trình Hoạt Động Cách Mạng (1890 – 1969)</h2>
+        <div class="tab-bar" id="periodTabs"></div>
+        <div id="periodContent"></div>
+      </div>
+    </section>
 
-      <li>
-        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
-        <a href="https://hochiminh.vn/di-chuc" target="_blank" rel="noopener noreferrer">Di chúc của Chủ tịch Hồ Chí Minh (1965–1969) ↗</a>
-        <p>Toàn văn bản Di chúc lịch sử, bảo vật quốc gia cùng các bài nghiên cứu chuyên sâu.</p>
-      </li>
+    <!-- BẢN ĐỒ HẢI TRÌNH TƯƠNG TÁC -->
+    <section class="section" id="hai-trinh" style="background:rgba(244,239,230,0.65);">
+      <div class="container">
+        <div class="kicker">Chuyên đề tương tác · 1911 – 1945</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.5rem;">Bản Đồ Hải Trình Tìm Đường Cứu Nước &amp; Trở Về Tổ Quốc</h2>
+        <div class="map-layout">
+          <div class="map-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+              <span id="mapCounter" class="mono" style="font-size:0.78rem; color:#FDE68A;">Tọa độ 1 / 8</span>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="button" id="prevStopBtn" class="btn btn-outline" style="padding:0.35rem 0.7rem; background:#27211C; color:#F5F5F4; border-color:#4A4139;">Chặng trước</button>
+                <button type="button" id="nextStopBtn" class="btn" style="padding:0.35rem 0.75rem;">Chặng tiếp →</button>
+              </div>
+            </div>
+            <div class="map-svg-wrap">
+              <svg id="journeySvg" viewBox="0 0 960 400" style="width:100%; display:block;"></svg>
+            </div>
+            <div class="map-stops" id="mapStops"></div>
+          </div>
 
-      <li>
-        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
-        <a href="https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415" target="_blank" rel="noopener noreferrer">Tác phẩm Đường Kách mệnh — Nguyễn Ái Quốc (1927) ↗</a>
-        <p>Tư liệu giới thiệu và nội dung cuốn sách tập hợp các bài giảng huấn luyện cán bộ cách mạng tại Quảng Châu.</p>
-      </li>
+          <div class="card" id="mapDossier" style="background:var(--bg);"></div>
+        </div>
+      </div>
+    </section>
 
-      <li>
-        <div class="meta">Cổng Thông tin Hồ Chí Minh · Trang Thông tin điện tử Hồ Chí Minh — hochiminh.vn</div>
-        <a href="https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434" target="_blank" rel="noopener noreferrer">Tuyên ngôn Độc lập — Áng văn lập quốc vĩ đại (2/9/1945) ↗</a>
-        <p>Phân tích giá trị lịch sử, pháp lý và tư tưởng nhân quyền, quyền dân tộc tự quyết trong Tuyên ngôn Độc lập.</p>
-      </li>
+    <!-- PHẦN III: VĂN KIỆN GỐC -->
+    <section class="section" id="van-kien">
+      <div class="container">
+        <div class="kicker">Phần III · Di sản trước tác &amp; văn kiện lập quốc</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.5rem;">Phòng Trưng Bày Văn Kiện Lịch Sử Gốc</h2>
+        <div class="grid-3" id="docsGrid"></div>
+      </div>
+    </section>
 
-      <li>
-        <div class="meta">Tư liệu Văn kiện Đảng · Cổng Thông tin điện tử Đảng Cộng sản Việt Nam</div>
-        <a href="https://tulieuvankien.dangcongsan.vn" target="_blank" rel="noopener noreferrer">Hệ thống Tư liệu - Văn kiện Đảng Cộng sản Việt Nam ↗</a>
-        <p>Lưu trữ Cương lĩnh chính trị đầu tiên năm 1930, Hồ Chí Minh Toàn tập và Biên niên tiểu sử Chủ tịch Hồ Chí Minh.</p>
-      </li>
+    <!-- PHẦN IV: VIDEO & NHẠC CHỦ ĐỀ -->
+    <section class="theater-section" id="media">
+      <div class="container">
+        <div class="kicker" style="color:#F59E0B;">Không gian Nghe nhìn · Phim tài liệu &amp; Âm nhạc chủ đề</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.75rem; color:#FAFAF9;">Rạp Tư Liệu Lịch Sử &amp; Thanh Âm Di Sản</h2>
 
-      <li>
-        <div class="meta">Bảo tàng Hồ Chí Minh · Bảo tàng Hồ Chí Minh (Bộ Văn hóa, Thể thao và Du lịch)</div>
-        <a href="https://baotanghochiminh.vn" target="_blank" rel="noopener noreferrer">Bảo tàng Hồ Chí Minh — Lưu trữ Hiện vật &amp; Di sản Quốc gia ↗</a>
-        <p>Giới thiệu hệ thống trưng bày chuyên đề, hiện vật gốc và tư liệu về cuộc đời Chủ tịch Hồ Chí Minh.</p>
-      </li>
+        <div class="theater-grid">
+          <div class="theater-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
+              <div>
+                <h3 style="margin:0; font-size:1.2rem; color:#FAFAF9;">Phim Tài Liệu Lịch Sử (VTV · QPVN)</h3>
+                <div id="videoStatus" class="mono" style="font-size:0.75rem; color:#A8A29E;">Trạng thái: Đang bật trình chiếu</div>
+              </div>
+              <button type="button" id="videoToggleBtn" class="btn">Tắt trình phát video</button>
+            </div>
 
-      <li>
-        <div class="meta">Báo Chính phủ &amp; Quân đội · Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam</div>
-        <a href="https://baochinhphu.vn" target="_blank" rel="noopener noreferrer">Cổng Thông tin điện tử Chính phủ — Chuyên đề Chủ tịch Hồ Chí Minh &amp; UNESCO ↗</a>
-        <p>Thông tin chính thức về Nghị quyết UNESCO 24C/18.65 năm 1987 tôn vinh Chủ tịch Hồ Chí Minh.</p>
-      </li>
+            <div id="videoContainer">
+              <iframe id="ytFrame" class="video-frame" src="https://www.youtube.com/embed/7jHtHsYXpBg?rel=0" title="Phim tài liệu Hồ Chí Minh" allowfullscreen></iframe>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-top:0.85rem; flex-wrap:wrap;">
+                <strong id="videoTitle" style="font-size:1rem;">Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)</strong>
+                <a id="videoDirectLink" href="https://www.youtube.com/watch?v=7jHtHsYXpBg" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.78rem; color:#FDE68A;">Mở trên YouTube ↗</a>
+              </div>
+            </div>
 
-      <li>
-        <div class="meta">Báo Chính phủ &amp; Quân đội · Cơ quan của Quân ủy Trung ương và Bộ Quốc phòng</div>
-        <a href="https://www.qdnd.vn" target="_blank" rel="noopener noreferrer">Báo Quân đội Nhân dân — Tư liệu Lịch sử &amp; Quân sự Hồ Chí Minh ↗</a>
-        <p>Tư liệu về quá trình thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (1944) và hai cuộc kháng chiến.</p>
-      </li></ul>
+            <div id="videoOffNotice" class="hidden" style="padding:3.5rem 1.5rem; text-align:center; border:1px dashed #4A4139; border-radius:8px; color:#A8A29E;">
+              Trình phát video đang tạm tắt. Nhấn “Bật trình phát video” để mở lại.
+            </div>
+
+            <div class="video-list" id="videoList"></div>
+          </div>
+
+          <div class="theater-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem;">
+              <div>
+                <h3 style="margin:0; font-size:1.2rem; color:#FAFAF9;">Âm Nhạc Chủ Đề Di Sản</h3>
+                <div id="musicStatus" class="mono" style="font-size:0.75rem; color:#A8A29E;">Trạng thái: Đang tắt</div>
+              </div>
+              <button type="button" id="musicToggleBtn" class="btn" style="background:#D97706; border-color:#D97706; color:#1C1917;">Bật nhạc nền</button>
+            </div>
+
+            <div class="bars" id="audioBars" aria-hidden="true"></div>
+
+            <div style="margin-bottom:1rem;">
+              <div class="mono" style="display:flex; justify-content:space-between; font-size:0.75rem; color:#D6D3D1; margin-bottom:0.35rem;">
+                <label for="volRange">Âm lượng nhạc nền</label>
+                <span id="volLabel">35%</span>
+              </div>
+              <input id="volRange" type="range" min="0" max="100" value="35" style="width:100%; accent-color:#F59E0B;" />
+            </div>
+
+            <div id="trackList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN V: UNESCO 1987 & KIỂM TRA KIẾN THỨC -->
+    <section class="section" id="di-san">
+      <div class="container">
+        <div class="kicker">Phần IV · Đánh giá &amp; Tầm vóc thời đại</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.5rem;">Sự Tôn Vinh Của UNESCO (Nghị quyết 24C/18.65 năm 1987)</h2>
+        <div class="grid-2" style="margin-bottom:3.5rem;">
+          <div class="card">
+            <div>
+              <div class="kicker">Danh hiệu Quốc tế</div>
+              <h3>Anh hùng giải phóng dân tộc</h3>
+              <p>“Một biểu tượng kiệt xuất về quyết tâm của cả một dân tộc, đã cống hiến trọn đời mình cho sự nghiệp giải phóng dân tộc của nhân dân Việt Nam, góp phần vào cuộc đấu tranh chung của các dân tộc vì hòa bình, độc lập, dân chủ và tiến bộ xã hội.”</p>
+            </div>
+            <a class="source-link" href="https://baochinhphu.vn" target="_blank" rel="noopener noreferrer">Nguồn: baochinhphu.vn ↗</a>
+          </div>
+          <div class="card">
+            <div>
+              <div class="kicker">Di sản Văn hóa &amp; Nhân văn</div>
+              <h3>Nhà văn hóa kiệt xuất</h3>
+              <p>“Hiện thân của những khát vọng của các dân tộc trong việc khẳng định bản sắc dân tộc của mình và tiêu biểu cho việc thúc đẩy sự hiểu biết lẫn nhau.” Để lại hệ thống Tư tưởng Hồ Chí Minh và tấm gương đạo đức “Cần, Kiệm, Liêm, Chính, Chí công vô tư”.</p>
+            </div>
+            <a class="source-link" href="https://hochiminh.vn" target="_blank" rel="noopener noreferrer">Nguồn: hochiminh.vn ↗</a>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+          <div>
+            <div class="kicker">Phần V · Tương tác tri thức lịch sử</div>
+            <h2 style="font-size:2rem; margin:0;">Kiểm Tra Kiến Thức Về Cuộc Đời &amp; Sự Nghiệp Hồ Chí Minh</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <span id="quizScore" class="mono" style="font-size:0.88rem;">Kết quả: 0 / 10</span>
+            <button type="button" id="resetQuizBtn" class="btn btn-outline">Làm lại</button>
+          </div>
+        </div>
+        <div class="grid-2" id="quizGrid"></div>
+      </div>
+    </section>
+
+    <!-- PHẦN VI: NGUỒN CHÍNH THỐNG -->
+    <section class="section" id="nguon" style="background:var(--surface);">
+      <div class="container">
+        <div class="kicker">Phần VI · Thư mục đối chiếu nguyên bản</div>
+        <h2 style="font-size:2.15rem; margin-bottom:1.5rem;">Hệ Thống Nguồn Tài Liệu Lịch Sử Chính Thống</h2>
+        <div class="grid-2" id="sourcesGrid"></div>
+      </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <strong style="font-family:'Playfair Display', serif; font-size:1.1rem; color:#FAFAF9;">Hồ Chí Minh — Cuộc Đời, Sự Nghiệp Và Di Sản Thời Đại</strong>
+        <p style="margin:0.25rem 0 0; font-size:0.82rem; color:#A8A29E;">
+          Triển lãm Tư liệu Số · Trích dẫn đối chiếu từ hochiminh.vn, baotanghochiminh.vn, tulieuvankien.dangcongsan.vn, baochinhphu.vn, qdnd.vn.
+        </p>
+      </div>
+      <a href="#top" class="btn">Về đầu trang ↑</a>
+    </div>
+  </footer>
+
   <script>
-    // Music Toggle (Web Audio API Pentatonic Synthesis)
-    (function(){
-      var playing = false, ctx = null, timer = null, step = 0;
-      var notes = [293.66,349.23,392,440,523.25,440,392,349.23];
-      var btn = document.getElementById('musicBtn');
-      btn.addEventListener('click', function(){
-        if (!playing) {
-          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-          if (ctx.state === 'suspended') ctx.resume();
-          playing = true;
-          btn.textContent = 'Tắt nhạc nền';
-          timer = setInterval(function(){
-            var o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = 'sine';
-            o.frequency.value = notes[step % notes.length];
-            g.gain.setValueAtTime(0.001, ctx.currentTime);
-            g.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
-            o.connect(g); g.connect(ctx.destination);
-            o.start(); o.stop(ctx.currentTime + 0.9);
-            step++;
-          }, 900);
-        } else {
-          playing = false;
-          clearInterval(timer);
-          btn.textContent = 'Bật nhạc nền';
-        }
+    // 1. Thanh tiến độ cuộn trang
+    window.addEventListener('scroll', function () {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      document.getElementById('scroll-progress').style.transform = 'scaleX(' + p + ')';
+    }, { passive: true });
+
+    // 2. Hiệu ứng hạt ánh sáng & la bàn hàng hải Canvas
+    (function () {
+      var canvas = document.getElementById('ambient-canvas');
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width = canvas.offsetWidth;
+      var h = canvas.height = canvas.offsetHeight;
+      var pts = Array.from({ length: 28 }, function () {
+        return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: -0.15 - Math.random() * 0.25, r: 1 + Math.random() * 1.6 };
       });
+      window.addEventListener('resize', function () {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      });
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(180,130,62,0.08)';
+        [140, 230, 320].forEach(function (r, i) {
+          ctx.beginPath();
+          ctx.setLineDash(i === 1 ? [4, 6] : []);
+          ctx.arc(w * 0.72, h * 0.48, r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        pts.forEach(function (p) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(180,120,44,0.24)';
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
     })();
 
-    // Video Theater Toggle
-    (function(){
-      var videoOn = true;
-      var stage = document.getElementById('videoStage');
+    // 3. Dữ liệu 5 giai đoạn lịch sử
+    var PERIODS = [
+      {
+        period: '1890 – 1911',
+        role: 'Nguyễn Sinh Cung · Nguyễn Tất Thành · Văn Ba',
+        title: 'Thời niên thiếu & Quyết định ra đi tìm đường cứu nước',
+        overview: 'Từ tuổi thơ ở Làng Sen, học tại Huế, tham gia phong trào chống thuế Trung Kỳ (1908), dạy học ở Trường Dục Thanh (1910) đến quyết định sang phương Tây tìm con đường mới.',
+        quote: '“Tôi muốn đi ra ngoài, xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta.”',
+        sourceUrl: 'https://hochiminh.vn/cuoc-doi-su-nghiep',
+        sourceLabel: 'hochiminh.vn',
+        milestones: [
+          { date: '19/05/1890', event: 'Chào đời tại làng Hoàng Trù, Kim Liên, Nam Đàn, Nghệ An', detail: 'Lớn lên trong truyền thống hiếu học và lòng yêu nước sâu sắc.' },
+          { date: '1908', event: 'Tham gia phong trào chống thuế ở Trung Kỳ tại Huế', detail: 'Giúp đồng bào nông dân phiên dịch yêu sách với chính quyền thực dân.' },
+          { date: '1910', event: 'Dạy học tại Trường Dục Thanh (Phan Thiết)', detail: 'Truyền bá tinh thần yêu nước cho thanh thiếu niên trước khi vào Sài Gòn.' },
+          { date: '05/06/1911', event: 'Rời Bến cảng Nhà Rồng trên tàu Amiral Latouche-Tréville', detail: 'Bắt đầu hành trình 30 năm tìm đường cứu nước với tên gọi Văn Ba.' }
+        ]
+      },
+      {
+        period: '1911 – 1920',
+        role: 'Nguyễn Ái Quốc (từ 1919)',
+        title: 'Khảo sát thế giới & Tìm thấy con đường cứu nước',
+        overview: 'Qua gần 10 năm bôn ba qua các châu lục (Á, Âu, Phi, Mỹ), vừa lao động vừa nghiên cứu các cuộc cách mạng tư sản, Người đến với chủ nghĩa Mác – Lênin.',
+        quote: '“Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng chúng ta!”',
+        sourceUrl: 'https://tulieuvankien.dangcongsan.vn',
+        sourceLabel: 'tulieuvankien.dangcongsan.vn',
+        milestones: [
+          { date: '1911 – 1917', event: 'Bôn ba qua châu Phi, châu Mỹ và châu Âu', detail: 'Nhận ra ở đâu cũng có người giàu áp bức và người nghèo bị bóc lột.' },
+          { date: '18/06/1919', event: 'Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles', detail: 'Đòi 8 điểm tự do, dân chủ, bình đẳng cho dân tộc Việt Nam.' },
+          { date: '07/1920', event: 'Đọc Luận cương về vấn đề dân tộc và thuộc địa của V.I. Lênin', detail: 'Xác định con đường cứu nước duy nhất đúng đắn: cách mạng vô sản.' },
+          { date: '12/1920', event: 'Bỏ phiếu gia nhập Quốc tế III tại Đại hội Tours', detail: 'Tham gia sáng lập Đảng Cộng sản Pháp, trở thành người cộng sản Việt Nam đầu tiên.' }
+        ]
+      },
+      {
+        period: '1921 – 1930',
+        role: 'Nhà báo cách mạng · Người sáng lập Đảng',
+        title: 'Chuẩn bị điều kiện & Thành lập Đảng Cộng sản Việt Nam',
+        overview: 'Chuẩn bị toàn diện về tư tưởng, chính trị và tổ chức thông qua báo chí, lý luận và đào tạo cán bộ tại Quảng Châu, dẫn tới sự ra đời của Đảng.',
+        quote: '“Đảng có vững cách mệnh mới thành công, cũng như người cầm lái có vững thuyền mới chạy.”',
+        sourceUrl: 'https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415',
+        sourceLabel: 'hochiminh.vn — Đường Kách mệnh',
+        milestones: [
+          { date: '1921 – 1923', event: 'Lập Hội Liên hiệp thuộc địa & ra báo Le Paria (Người cùng khổ)', detail: 'Thức tỉnh tinh thần đoàn kết chiến đấu của các dân tộc thuộc địa.' },
+          { date: '1923 – 1924', event: 'Hoạt động tại Liên Xô, dự Đại hội V Quốc tế Cộng sản', detail: 'Hoàn thiện lý luận cách mạng giải phóng dân tộc.' },
+          { date: '1925 – 1927', event: 'Lập Hội Việt Nam Cách mạng Thanh niên & xuất bản Đường Kách mệnh', detail: 'Huấn luyện đội ngũ cán bộ nòng cốt và truyền bá chủ nghĩa Mác – Lênin về nước.' },
+          { date: '03/02/1930', event: 'Chủ trì Hội nghị thành lập Đảng Cộng sản Việt Nam', detail: 'Thông qua Chánh cương vắn tắt, Sách lược vắn tắt — Cương lĩnh đầu tiên của Đảng.' }
+        ]
+      },
+      {
+        period: '1930 – 1945',
+        role: 'Già Thu · Chủ tịch Hồ Chí Minh',
+        title: 'Trở về Tổ quốc & Lãnh đạo Cách mạng Tháng Tám',
+        overview: 'Sau 30 năm bôn ba, Người trở về Pác Bó (1941), lập Mặt trận Việt Minh, xây dựng lực lượng vũ trang và lãnh đạo Tổng khởi nghĩa Tháng Tám thành công.',
+        quote: '“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng, dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do!”',
+        sourceUrl: 'https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434',
+        sourceLabel: 'hochiminh.vn — Tuyên ngôn Độc lập',
+        milestones: [
+          { date: '28/01/1941', event: 'Vượt cột mốc 108 trở về Pác Bó (Cao Bằng)', detail: 'Trực tiếp lãnh đạo phong trào cách mạng trong nước.' },
+          { date: '05/1941', event: 'Chủ trì Hội nghị Trung ương 8 & thành lập Mặt trận Việt Minh', detail: 'Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.' },
+          { date: '22/12/1944', event: 'Chỉ thị thành lập Đội Việt Nam Tuyên truyền Giải phóng quân', detail: 'Chuẩn bị lực lượng vũ trang chủ lực cho Tổng khởi nghĩa.' },
+          { date: '02/09/1945', event: 'Đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình', detail: 'Khai sinh nước Việt Nam Dân chủ Cộng hòa.' }
+        ]
+      },
+      {
+        period: '1945 – 1969',
+        role: 'Chủ tịch nước · Chủ tịch Đảng',
+        title: 'Lãnh đạo hai cuộc kháng chiến & Di chúc thiêng liêng',
+        overview: 'Chèo lái đất nước vượt thế “ngàn cân treo sợi tóc”, thắng lợi tại Điện Biên Phủ (1954), xây dựng CNXH ở miền Bắc, đấu tranh giải phóng miền Nam.',
+        quote: '“Không có gì quý hơn độc lập, tự do.”',
+        sourceUrl: 'https://hochiminh.vn/di-chuc',
+        sourceLabel: 'hochiminh.vn — Di chúc',
+        milestones: [
+          { date: '1945 – 1946', event: 'Diệt giặc đói, giặc dốt & ngoại giao bảo vệ chính quyền non trẻ', detail: 'Ký Hiệp định Sơ bộ (6/3/1946) và Tạm ước (14/9/1946).' },
+          { date: '19/12/1946 – 1954', event: 'Lời kêu gọi Toàn quốc kháng chiến & Điện Biên Phủ (1954)', detail: 'Đánh bại thực dân Pháp xâm lược.' },
+          { date: '1954 – 1969', event: 'Xây dựng CNXH ở miền Bắc & Kháng chiến chống Mỹ cứu nước', detail: 'Ra lời kêu gọi bất hủ ngày 17/7/1966.' },
+          { date: '02/09/1969', event: 'Chủ tịch Hồ Chí Minh qua đời, để lại Bản Di chúc (1965–1969)', detail: 'Di chúc là kết tinh tư tưởng và tầm nhìn cho tương lai dân tộc.' }
+        ]
+      }
+    ];
+
+    (function renderPeriods() {
+      var tabBar = document.getElementById('periodTabs');
+      var content = document.getElementById('periodContent');
+      var active = 0;
+
+      function show(idx) {
+        active = idx;
+        tabBar.querySelectorAll('.tab-btn').forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+        var p = PERIODS[idx];
+        content.innerHTML =
+          '<div class="period-panel">' +
+            '<div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--border); padding-bottom:1rem;">' +
+              '<div><div class="mono" style="font-size:0.8rem; color:var(--accent);">Giai đoạn ' + p.period + ' · ' + p.role + '</div>' +
+              '<h3 style="font-size:1.65rem; margin:0.35rem 0 0;">' + p.title + '</h3></div>' +
+              '<a class="source-link" href="' + p.sourceUrl + '" target="_blank" rel="noopener noreferrer">' + p.sourceLabel + ' ↗</a>' +
+            '</div>' +
+            '<p style="margin-top:1rem;">' + p.overview + '</p>' +
+            '<blockquote>' + p.quote + '</blockquote>' +
+            '<div class="milestone-grid">' +
+              p.milestones.map(function (m) {
+                return '<div class="milestone"><div class="mono" style="font-size:0.78rem; color:var(--accent); font-weight:600;">' + m.date + '</div><h4 style="margin:0.35rem 0;">' + m.event + '</h4><p style="font-size:0.88rem; margin:0; color:var(--muted);">' + m.detail + '</p></div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }
+
+      PERIODS.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (i === 0 ? ' active' : '');
+        b.textContent = p.period;
+        b.addEventListener('click', function () { show(i); });
+        tabBar.appendChild(b);
+      });
+      show(0);
+    })();
+
+    // 4. Bản đồ hải trình tương tác
+    var STOPS = [
+      { year: '05/06/1911', place: 'Bến Nhà Rồng (Sài Gòn)', x: 755, y: 270, alias: 'Văn Ba', desc: 'Lên tàu Amiral Latouche-Tréville hướng sang phương Tây mở đầu hành trình 30 năm cứu nước.', url: 'https://hochiminh.vn/cuoc-doi-su-nghiep' },
+      { year: '1911 – 1917', place: 'Marseille · New York · London', x: 350, y: 155, alias: 'Nguyễn Tất Thành', desc: 'Khảo sát đời sống công nhân và các cuộc cách mạng tư sản Mỹ (1776), Pháp (1789).', url: 'https://baotanghochiminh.vn' },
+      { year: '1919 – 1920', place: 'Paris & Tours (Pháp)', x: 455, y: 122, alias: 'Nguyễn Ái Quốc', desc: 'Gửi Bản yêu sách Versailles (1919), đọc Luận cương Lênin (7/1920) và dự Đại hội Tours (12/1920).', url: 'https://tulieuvankien.dangcongsan.vn' },
+      { year: '1923 – 1924', place: 'Moskva (Liên Xô)', x: 565, y: 95, alias: 'Nguyễn Ái Quốc', desc: 'Nghiên cứu lý luận Mác – Lênin và dự Đại hội V Quốc tế Cộng sản.', url: 'https://hochiminh.vn/cuoc-doi-su-nghiep' },
+      { year: '1924 – 1927', place: 'Quảng Châu (Trung Quốc)', x: 760, y: 205, alias: 'Lý Thụy', desc: 'Thành lập Hội Việt Nam Cách mạng Thanh niên (1925) và xuất bản Đường Kách mệnh (1927).', url: 'https://hochiminh.vn' },
+      { year: '03/02/1930', place: 'Cửu Long (Hương Cảng)', x: 785, y: 222, alias: 'Nguyễn Ái Quốc', desc: 'Chủ trì Hội nghị hợp nhất các tổ chức cộng sản, thành lập Đảng Cộng sản Việt Nam.', url: 'https://tulieuvankien.dangcongsan.vn' },
+      { year: '28/01/1941', place: 'Pác Bó (Cao Bằng)', x: 735, y: 228, alias: 'Già Thu', desc: 'Trở về Tổ quốc trực tiếp lãnh đạo cách mạng, lập Mặt trận Việt Minh (5/1941).', url: 'https://baotanghochiminh.vn' },
+      { year: '02/09/1945', place: 'Quảng trường Ba Đình (Hà Nội)', x: 738, y: 238, alias: 'Chủ tịch Hồ Chí Minh', desc: 'Đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.', url: 'https://hochiminh.vn' }
+    ];
+
+    (function initMap() {
+      var idx = 0;
+      var svg = document.getElementById('journeySvg');
+      var stopsWrap = document.getElementById('mapStops');
+      var dossier = document.getElementById('mapDossier');
+      var counter = document.getElementById('mapCounter');
+
+      function render() {
+        var s = STOPS[idx];
+        counter.textContent = 'Tọa độ ' + (idx + 1) + ' / ' + STOPS.length;
+        document.getElementById('prevStopBtn').disabled = idx === 0;
+        document.getElementById('nextStopBtn').disabled = idx === STOPS.length - 1;
+
+        var fullPts = STOPS.map(function (t) { return t.x + ',' + t.y; }).join(' ');
+        var progPts = STOPS.slice(0, idx + 1).map(function (t) { return t.x + ',' + t.y; }).join(' ');
+
+        var nodesHtml = STOPS.map(function (t, i) {
+          var isAct = i === idx;
+          var fill = isAct ? '#DC2626' : (i <= idx ? '#F59E0B' : '#78716C');
+          return (isAct ? '<circle cx="' + t.x + '" cy="' + t.y + '" r="15" fill="rgba(217,119,6,0.25)" stroke="#F59E0B" stroke-width="1"/>' : '') +
+            '<circle class="map-node" data-i="' + i + '" cx="' + t.x + '" cy="' + t.y + '" r="' + (isAct ? 7 : 5) + '" fill="' + fill + '" stroke="#FBF9F5" stroke-width="1.5" style="cursor:pointer"/>';
+        }).join('');
+
+        svg.innerHTML =
+          '<rect width="960" height="400" fill="#14110F"/>' +
+          '<path d="M95,110 L215,90 L245,155 L200,220 L145,215 Z" fill="#29231E" stroke="#4A4139"/>' +
+          '<path d="M320,85 L595,72 L790,115 L830,195 L725,295 L570,220 L340,165 Z" fill="#29231E" stroke="#4A4139"/>' +
+          '<path d="M395,190 L500,195 L530,275 L475,345 L380,245 Z" fill="#29231E" stroke="#4A4139"/>' +
+          '<polyline points="' + fullPts + '" fill="none" stroke="#57534E" stroke-width="1.5" stroke-dasharray="5 5"/>' +
+          '<polyline points="' + progPts + '" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>' +
+          nodesHtml;
+
+        svg.querySelectorAll('.map-node').forEach(function (n) {
+          n.addEventListener('click', function () { idx = Number(n.getAttribute('data-i')); render(); });
+        });
+
+        stopsWrap.innerHTML = STOPS.map(function (t, i) {
+          return '<button type="button" class="stop-btn ' + (i === idx ? 'active' : '') + '" data-i="' + i + '"><div class="mono" style="font-size:0.68rem; color:#F59E0B;">' + t.year + '</div><div style="font-size:0.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + t.place + '</div></button>';
+        }).join('');
+
+        stopsWrap.querySelectorAll('.stop-btn').forEach(function (b) {
+          b.addEventListener('click', function () { idx = Number(b.getAttribute('data-i')); render(); });
+        });
+
+        dossier.innerHTML =
+          '<div><div class="mono" style="font-size:0.78rem; color:var(--bronze);">' + s.year + ' · Bí danh: ' + s.alias + '</div>' +
+          '<h3 style="font-size:1.65rem; margin:0.45rem 0 1rem;">' + s.place + '</h3>' +
+          '<p>' + s.desc + '</p></div>' +
+          '<div style="border-top:1px solid var(--border); padding-top:1rem;"><a class="source-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">Xem tư liệu chính thống ↗</a></div>';
+      }
+
+      document.getElementById('prevStopBtn').addEventListener('click', function () { if (idx > 0) { idx--; render(); } });
+      document.getElementById('nextStopBtn').addEventListener('click', function () { if (idx < STOPS.length - 1) { idx++; render(); } });
+      render();
+    })();
+
+    // 5. Văn kiện gốc
+    var DOCS = [
+      { year: '1919', title: 'Bản yêu sách của nhân dân An Nam', desc: '8 điểm đòi quyền tự do, dân chủ gửi tới Hội nghị Versailles (18/06/1919).', url: 'https://hochiminh.vn/cuoc-doi-su-nghiep' },
+      { year: '1927', title: 'Đường Kách mệnh', desc: 'Tập hợp bài giảng huấn luyện cán bộ tại Quảng Châu, đặt nền móng lý luận cách mạng.', url: 'https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415' },
+      { year: '1930', title: 'Chánh cương & Sách lược vắn tắt', desc: 'Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam.', url: 'https://tulieuvankien.dangcongsan.vn' },
+      { year: '1945', title: 'Tuyên ngôn Độc lập (02/09/1945)', desc: 'Áng văn lập quốc khẳng định quyền tự do, độc lập của dân tộc Việt Nam.', url: 'https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434' },
+      { year: '1946', title: 'Lời kêu gọi Toàn quốc kháng chiến', desc: '“Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước...” (19/12/1946).', url: 'https://www.qdnd.vn' },
+      { year: '1969', title: 'Di chúc của Chủ tịch Hồ Chí Minh', desc: 'Bảo vật quốc gia kết tinh tư tưởng, đạo đức và tình cảm lớn lao của Người.', url: 'https://hochiminh.vn/di-chuc' }
+    ];
+    document.getElementById('docsGrid').innerHTML = DOCS.map(function (d) {
+      return '<article class="card"><div><div class="kicker">' + d.year + '</div><h3>' + d.title + '</h3><p>' + d.desc + '</p></div><a class="source-link" href="' + d.url + '" target="_blank" rel="noopener noreferrer">Đọc tư liệu gốc ↗</a></article>';
+    }).join('');
+
+    // 6. Video tài liệu & nút bật/tắt
+    var VIDEOS = [
+      { id: '7jHtHsYXpBg', prod: 'VTV', title: 'Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 1)' },
+      { id: 'UmOJWcve5tM', prod: 'VTV', title: 'Nguyễn Ái Quốc, Hồ Chí Minh — Hành trình đi tìm hình của Nước (Phần 2)' },
+      { id: 'OGJAcghrHAM', prod: 'QPVN', title: 'Hình của Nước — Tập 1: Người đi tìm hình của Nước' },
+      { id: 'wn-7YBvlK4s', prod: 'QPVN', title: 'Trung với Đảng, hiếu với dân — Chặng đường cứu nước vĩ đại' }
+    ];
+    (function initVideo() {
+      var on = true;
+      var box = document.getElementById('videoContainer');
+      var offMsg = document.getElementById('videoOffNotice');
+      var btn = document.getElementById('videoToggleBtn');
+      var status = document.getElementById('videoStatus');
       var frame = document.getElementById('ytFrame');
-      var heading = document.getElementById('videoHeading');
-      var toggleBtn = document.getElementById('videoToggleBtn');
-      toggleBtn.addEventListener('click', function(){
-        videoOn = !videoOn;
-        stage.classList.toggle('hidden', !videoOn);
-        toggleBtn.textContent = videoOn ? 'Tắt trình phát video' : 'Bật trình phát video';
+      var vTitle = document.getElementById('videoTitle');
+      var vLink = document.getElementById('videoDirectLink');
+      var list = document.getElementById('videoList');
+
+      btn.addEventListener('click', function () {
+        on = !on;
+        box.classList.toggle('hidden', !on);
+        offMsg.classList.toggle('hidden', on);
+        btn.textContent = on ? 'Tắt trình phát video' : 'Bật trình phát video';
+        status.textContent = on ? 'Trạng thái: Đang bật trình chiếu' : 'Trạng thái: Đã tắt màn hình video';
       });
-      document.querySelectorAll('.video-tab').forEach(function(tab){
-        tab.addEventListener('click', function(){
-          document.querySelectorAll('.video-tab').forEach(function(t){ t.classList.remove('active'); });
-          tab.classList.add('active');
-          frame.src = 'https://www.youtube.com/embed/' + tab.getAttribute('data-yt') + '?rel=0';
-          heading.textContent = tab.getAttribute('data-title');
-          if (!videoOn) { videoOn = true; stage.classList.remove('hidden'); toggleBtn.textContent = 'Tắt trình phát video'; }
+
+      list.innerHTML = VIDEOS.map(function (v, i) {
+        return '<button type="button" class="video-item ' + (i === 0 ? 'active' : '') + '" data-id="' + v.id + '" data-title="' + v.title + '"><div class="mono" style="font-size:0.7rem; color:#F59E0B;">' + v.prod + '</div><div>' + v.title + '</div></button>';
+      }).join('');
+
+      list.querySelectorAll('.video-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          list.querySelectorAll('.video-item').forEach(function (el) { el.classList.remove('active'); });
+          item.classList.add('active');
+          var id = item.getAttribute('data-id');
+          var t = item.getAttribute('data-title');
+          frame.src = 'https://www.youtube.com/embed/' + id + '?rel=0';
+          vTitle.textContent = t;
+          vLink.href = 'https://www.youtube.com/watch?v=' + id;
+          if (!on) btn.click();
         });
       });
     })();
 
-    // Quiz Renderer
-    (function(){
-      var questions = [{"id":1,"question":"Sự kiện nào đánh dấu Nguyễn Tất Thành bước đầu dấn thân vào hoạt động đấu tranh thực tiễn vì quyền lợi của nhân dân khi còn đang theo học tại Huế?","options":["Gửi Bản yêu sách của nhân dân An Nam tới Hội nghị Versailles","Tham gia phong trào chống thuế ở Trung Kỳ năm 1908","Sáng lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu","Soạn thảo Cương lĩnh chính trị đầu tiên của Đảng"],"correctIndex":1,"explanation":"Năm 1908, khi đang học tại Trường Quốc học Huế, Nguyễn Tất Thành đã tham gia phong trào chống thuế ở Trung Kỳ, giúp đồng bào phiên dịch yêu sách với chính quyền thực dân.","sourceRef":"hochiminh.vn — Tiểu sử Chủ tịch Hồ Chí Minh","sourceUrl":"https://hochiminh.vn/cuoc-doi-su-nghiep"},{"id":2,"question":"Điểm mới và khác biệt căn bản nhất trong quyết định ra đi tìm đường cứu nước ngày 05/06/1911 của Nguyễn Tất Thành so với các sĩ phu tiền bối là gì?","options":["Đi sang Nhật Bản để nhờ sự giúp đỡ về vũ khí đánh Pháp","Đi sang phương Tây — ngay sào huyệt của chủ nghĩa thực dân để tìm hiểu thực chất nền văn minh và con đường giải phóng","Vận động triều đình nhà Nguyễn tiến hành cải cách từ bên trên","Tập trung xây dựng căn cứ khởi nghĩa vũ trang ngay tại miền núi phía Bắc"],"correctIndex":1,"explanation":"Trong khi Phan Bội Châu hướng sang Nhật Bản, Phan Châu Trinh chủ trương dựa vào Pháp cải cách, thì Nguyễn Tất Thành quyết định sang phương Tây xem nước Pháp và các nước làm thế nào rồi trở về giúp đồng bào.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":3,"question":"Sự kiện nào vào tháng 7/1920 đã giúp Nguyễn Ái Quốc tìm ra con đường cứu nước đúng đắn cho dân tộc Việt Nam?","options":["Đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin","Thành lập Hội Liên hiệp thuộc địa tại Paris","Gửi Bản yêu sách 8 điểm đến Hội nghị Versailles","Xuất bản tác phẩm Đường Kách mệnh"],"correctIndex":0,"explanation":"Tháng 7/1920, khi đọc Luận cương của V.I. Lênin trên báo L’Humanité, Nguyễn Ái Quốc đã tìm thấy con đường cứu nước đúng đắn: con đường cách mạng vô sản.","sourceRef":"hochiminh.vn — Giai đoạn 1911–1920","sourceUrl":"https://hochiminh.vn/cuoc-doi-su-nghiep"},{"id":4,"question":"Tổ chức nào do Nguyễn Ái Quốc thành lập vào tháng 6/1925 tại Quảng Châu (Trung Quốc) nhằm chuẩn bị trực tiếp về chính trị, tư tưởng và tổ chức cho sự ra đời của Đảng?","options":["Đảng Thanh niên","Mặt trận Việt Minh","Hội Việt Nam Cách mạng Thanh niên","Tân Việt Cách mạng Đảng"],"correctIndex":2,"explanation":"Tháng 6/1925, tại Quảng Châu, Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên và xuất bản báo Thanh niên — tổ chức tiền thân trực tiếp của Đảng Cộng sản Việt Nam.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":5,"question":"Tác phẩm nào của Nguyễn Ái Quốc xuất bản năm 1927 đã trở thành cẩm nang lý luận chuẩn bị trực tiếp cho sự thành lập Đảng Cộng sản Việt Nam?","options":["Bản án chế độ thực dân Pháp","Đường Kách mệnh","Nhật ký trong tù","Sửa đổi lối làm việc"],"correctIndex":1,"explanation":"Tác phẩm Đường Kách mệnh (1927) tập hợp các bài giảng của Nguyễn Ái Quốc tại Quảng Châu, trình bày những vấn đề cốt lõi về đường lối, lực lượng và vai trò của Đảng cách mạng.","sourceRef":"hochiminh.vn — Đường Kách mệnh","sourceUrl":"https://hochiminh.vn/t%C3%A1c-ph%E1%BA%A9m-c%E1%BB%A7a-h%E1%BB%93-ch%C3%AD-minh/%C4%91%C6%B0%E1%BB%9Dng-c%C3%A1ch-m%E1%BB%87nh-nguy%E1%BB%85n-%C3%A1i-qu%E1%BB%91c-317415"},{"id":6,"question":"Hội nghị Trung ương lần thứ 8 của Đảng (tháng 5/1941) do Nguyễn Ái Quốc chủ trì tại Pác Bó có quyết định mang tính bước ngoặt nào?","options":["Phát động ngay cuộc Tổng khởi nghĩa vũ trang toàn quốc trong năm 1941","Đặt nhiệm vụ giải phóng dân tộc lên hàng đầu, thành lập Mặt trận Việt Minh","Ký Hiệp định Sơ bộ với đại diện Chính phủ Pháp","Tiến hành cải cách ruộng đất triệt để trên phạm vi cả nước"],"correctIndex":1,"explanation":"Hội nghị Trung ương 8 (5/1941) đặt nhiệm vụ giải phóng dân tộc lên trên hết, tạm gác khẩu hiệu cách mạng ruộng đất và thành lập Mặt trận Việt Minh (19/5/1941) để tập hợp mọi lực lượng yêu nước.","sourceRef":"baotanghochiminh.vn","sourceUrl":"https://baotanghochiminh.vn"},{"id":7,"question":"Trong bản Tuyên ngôn Độc lập (02/09/1945), Chủ tịch Hồ Chí Minh đã trích dẫn bản Tuyên ngôn Độc lập năm 1776 của Mỹ và Tuyên ngôn Nhân quyền và Dân quyền năm 1791 của Pháp nhằm mục đích gì?","options":["Để chứng minh nước Việt Nam chịu ảnh hưởng hoàn toàn của nền văn minh phương Tây","Khẳng định quyền bình đẳng, tự do của mọi dân tộc trên cơ sở chân lý phổ quát được chính tổ tiên họ thừa nhận","Đề nghị Mỹ và Pháp hỗ trợ tài chính xây dựng chính quyền mới","Tổng kết lại quá trình hoạt động báo chí tại Paris năm 1919"],"correctIndex":1,"explanation":"Chủ tịch Hồ Chí Minh dùng chính những giá trị nhân quyền phổ quát (\"gậy ông đập lưng ông\") để nâng quyền con người thành quyền dân tộc tự quyết, bác bỏ luận điệu tái xâm lược của thực dân Pháp.","sourceRef":"hochiminh.vn — Tuyên ngôn Độc lập","sourceUrl":"https://hochiminh.vn/t%C6%B0-t%C6%B0%E1%BB%9Fng-%C4%91%E1%BA%A1o-%C4%91%E1%BB%A9c-phong-c%C3%A1ch-h%E1%BB%93-ch%C3%AD-minh/tuy%C3%AAn-ng%C3%B4n-%C4%91%E1%BB%99c-l%E1%BA%ADp-%C3%A1ng-v%C4%83n-l%E1%BA%ADp-qu%E1%BB%91c-v%C4%A9-%C4%91%E1%BA%A1i-571434"},{"id":8,"question":"Từ năm 1954 đến năm 1969, Chủ tịch Hồ Chí Minh cùng Trung ương Đảng đã lãnh đạo nhân dân Việt Nam thực hiện đồng thời hai nhiệm vụ chiến lược nào?","options":["Kháng chiến chống Pháp ở miền Bắc và xây dựng kinh tế thị trường ở miền Nam","Xây dựng chủ nghĩa xã hội ở miền Bắc và tiến hành cách mạng dân tộc dân chủ nhân dân ở miền Nam","Tổng tuyển cử thống nhất đất nước ngay trong năm 1955 và công nghiệp hóa toàn quốc","Giải quyết nạn đói ở miền Bắc và ký kết Hiệp định Genève lần thứ hai"],"correctIndex":1,"explanation":"Sau năm 1954, đất nước tạm thời bị chia cắt làm hai miền: miền Bắc xây dựng chủ nghĩa xã hội làm hậu phương vững chắc; miền Nam tiếp tục cách mạng dân tộc dân chủ nhân dân đánh Mỹ, thống nhất Tổ quốc.","sourceRef":"tulieuvankien.dangcongsan.vn","sourceUrl":"https://tulieuvankien.dangcongsan.vn"},{"id":9,"question":"Năm 1987, tại Khóa họp lần thứ 24 ở Paris, UNESCO đã thông qua Nghị quyết 24C/18.65 tôn vinh Chủ tịch Hồ Chí Minh với danh hiệu nào?","options":["Nhà ngoại giao xuất sắc nhất Đông Nam Á thế kỉ XX","Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam","Nhà giáo dục vĩ đại của phong trào Không liên kết","Kiến trúc sư trưởng của nền hòa bình châu Á"],"correctIndex":1,"explanation":"Nghị quyết số 24C/18.65 (1987) của UNESCO ghi nhận Chủ tịch Hồ Chí Minh là \"Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam\" nhân dịp chuẩn bị kỷ niệm 100 năm ngày sinh của Người (1990).","sourceRef":"baochinhphu.vn — UNESCO tôn vinh Hồ Chí Minh","sourceUrl":"https://baochinhphu.vn"},{"id":10,"question":"Văn kiện lịch sử nào được Chủ tịch Hồ Chí Minh khởi thảo từ năm 1965 đến năm 1969, gửi gắm niềm tin tất thắng và lời căn dặn tâm huyết về xây dựng Đảng và đất nước?","options":["Sửa đổi lối làm việc","Thường thức chính trị","Bản Di chúc","Lời kêu gọi toàn quốc kháng chiến"],"correctIndex":2,"explanation":"Bản Di chúc được Chủ tịch Hồ Chí Minh viết và chỉnh sửa cẩn trọng từ tháng 5/1965 đến tháng 5/1969, là bảo vật quốc gia kết tinh tư tưởng, đạo đức và tình cảm lớn lao của Người.","sourceRef":"hochiminh.vn — Di chúc","sourceUrl":"https://hochiminh.vn/di-chuc"}];
-      var root = document.getElementById('quizRoot');
-      questions.forEach(function(q, qi){
-        var box = document.createElement('div');
-        box.className = 'card';
-        box.style.marginBottom = '1rem';
-        box.innerHTML = '<h4>Câu ' + (qi+1) + ': ' + q.question + '</h4>';
-        var feedback = document.createElement('p');
-        feedback.style.display = 'none';
-        q.options.forEach(function(opt, oi){
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'quiz-option';
-          b.textContent = opt;
-          b.addEventListener('click', function(){
-            box.querySelectorAll('.quiz-option').forEach(function(el, idx){
-              el.disabled = true;
-              if (idx === q.correctIndex) el.classList.add('correct');
-              else if (idx === oi) el.classList.add('wrong');
-            });
-            feedback.style.display = 'block';
-            feedback.innerHTML = '<strong>Giải thích:</strong> ' + q.explanation + ' (<a href="' + q.sourceUrl + '" target="_blank" rel="noopener noreferrer">' + q.sourceRef + '</a>)';
-          });
-          box.appendChild(b);
+    // 7. Nhạc nền Web Audio API (3 bản hòa tấu ngũ cung) & nút bật/tắt
+    (function initMusic() {
+      var TRACKS = [
+        { title: 'Khúc Tráng Ca Làng Sen', sub: 'Âm hưởng dân ca ví, giặm Ngũ cung', bpm: 66, notes: [293.66, 349.23, 392, 440, 523.25, 440, 392, 349.23] },
+        { title: 'Dấu Chân Bến Nhà Rồng', sub: 'Giai điệu trầm lắng hải trình 1911', bpm: 60, notes: [261.63, 329.63, 392, 440, 392, 329.63, 293.66, 261.63] },
+        { title: 'Ánh Dương Ba Đình 1945', sub: 'Hành khúc trang nghiêm lập quốc', bpm: 76, notes: [392, 440, 523.25, 587.33, 659.25, 587.33, 523.25, 440] }
+      ];
+      var playing = false, ctx = null, gain = null, timer = null, step = 0, cur = 0, vol = 0.35;
+      var barsWrap = document.getElementById('audioBars');
+      for (var i = 0; i < 16; i++) {
+        var b = document.createElement('div');
+        b.className = 'bar';
+        barsWrap.appendChild(b);
+      }
+      var barEls = barsWrap.querySelectorAll('.bar');
+
+      function updateUI() {
+        var label = playing ? 'Tắt nhạc nền' : 'Bật nhạc nền';
+        document.getElementById('musicToggleBtn').textContent = label;
+        document.getElementById('headerMusicBtn').textContent = label;
+        document.getElementById('heroMusicBtn').textContent = playing ? 'Tắt nhạc nền' : 'Bật nhạc chủ đề';
+        document.getElementById('musicStatus').textContent = playing ? 'Trạng thái: Đang phát — ' + TRACKS[cur].title : 'Trạng thái: Đang tắt';
+        if (!playing) barEls.forEach(function (el) { el.style.height = '15%'; });
+      }
+
+      function playNote() {
+        if (!playing || !ctx) return;
+        var tr = TRACKS[cur];
+        var f = tr.notes[step % tr.notes.length];
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+        g.gain.setValueAtTime(0.001, ctx.currentTime);
+        g.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
+        osc.connect(g); g.connect(gain);
+        osc.start(); osc.stop(ctx.currentTime + 0.9);
+        barEls.forEach(function (el) { el.style.height = (20 + Math.random() * 75) + '%'; });
+        step++;
+      }
+
+      function start() {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          gain = ctx.createGain();
+          gain.gain.value = vol;
+          gain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        clearInterval(timer);
+        playing = true;
+        playNote();
+        timer = setInterval(playNote, (60 / TRACKS[cur].bpm) * 1000);
+        updateUI();
+      }
+
+      function stop() {
+        playing = false;
+        clearInterval(timer);
+        updateUI();
+      }
+
+      function toggle() { playing ? stop() : start(); }
+
+      ['musicToggleBtn', 'headerMusicBtn', 'heroMusicBtn'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', toggle);
+      });
+
+      document.getElementById('volRange').addEventListener('input', function (e) {
+        vol = Number(e.target.value) / 100;
+        document.getElementById('volLabel').textContent = e.target.value + '%';
+        if (gain) gain.gain.value = vol;
+      });
+
+      var tWrap = document.getElementById('trackList');
+      tWrap.innerHTML = TRACKS.map(function (t, i) {
+        return '<button type="button" class="track-btn ' + (i === 0 ? 'active' : '') + '" data-i="' + i + '"><div class="mono" style="font-size:0.7rem; color:#F59E0B;">0' + (i + 1) + ' · ' + t.bpm + ' BPM</div><strong>' + t.title + '</strong><div style="font-size:0.78rem; color:#A8A29E;">' + t.sub + '</div></button>';
+      }).join('');
+      tWrap.querySelectorAll('.track-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          tWrap.querySelectorAll('.track-btn').forEach(function (el) { el.classList.remove('active'); });
+          b.classList.add('active');
+          cur = Number(b.getAttribute('data-i'));
+          start();
         });
-        box.appendChild(feedback);
-        root.appendChild(box);
       });
     })();
+
+    // 8. 10 câu hỏi kiểm tra kiến thức
+    var QUESTIONS = [
+      { q: 'Sự kiện năm 1908 đánh dấu Nguyễn Tất Thành bước đầu dấn thân vào đấu tranh thực tiễn tại Huế là gì?', opts: ['Gửi Bản yêu sách tới Versailles', 'Tham gia phong trào chống thuế Trung Kỳ', 'Thành lập Hội Việt Nam Cách mạng Thanh niên', 'Viết Đường Kách mệnh'], ans: 1, exp: 'Năm 1908, khi học tại Trường Quốc học Huế, Người tham gia phiên dịch giúp đồng bào biểu tình chống thuế.' },
+      { q: 'Điểm mới căn bản trong quyết định ra đi tìm đường cứu nước ngày 05/06/1911 là gì?', opts: ['Sang Nhật Bản cầu viện vũ khí', 'Đi sang phương Tây tìm hiểu thực chất nền văn minh và con đường giải phóng', 'Cải cách từ triều đình nhà Nguyễn', 'Lập căn cứ ở miền núi phía Bắc'], ans: 1, exp: 'Nguyễn Tất Thành chọn đi sang phương Tây — ngay sào huyệt của chủ nghĩa thực dân.' },
+      { q: 'Văn kiện nào tháng 7/1920 giúp Nguyễn Ái Quốc tìm thấy con đường cứu nước đúng đắn?', opts: ['Luận cương về vấn đề dân tộc và thuộc địa của V.I. Lênin', 'Tuyên ngôn của Đảng Cộng sản', 'Bản yêu sách 8 điểm', 'Chánh cương vắn tắt'], ans: 0, exp: 'Đọc Luận cương của Lênin trên báo L’Humanité giúp Người xác định con đường cách mạng vô sản.' },
+      { q: 'Tổ chức tiền thân của Đảng do Nguyễn Ái Quốc thành lập tháng 6/1925 tại Quảng Châu là gì?', opts: ['Đảng Thanh niên', 'Mặt trận Việt Minh', 'Hội Việt Nam Cách mạng Thanh niên', 'Tân Việt Cách mạng Đảng'], ans: 2, exp: 'Hội Việt Nam Cách mạng Thanh niên ra đời tháng 6/1925 cùng báo Thanh niên.' },
+      { q: 'Tác phẩm lý luận xuất bản năm 1927 chuẩn bị trực tiếp cho sự ra đời của Đảng là gì?', opts: ['Bản án chế độ thực dân Pháp', 'Đường Kách mệnh', 'Nhật ký trong tù', 'Sửa đổi lối làm việc'], ans: 1, exp: 'Đường Kách mệnh tập hợp các bài giảng của Nguyễn Ái Quốc tại Quảng Châu.' },
+      { q: 'Hội nghị Trung ương 8 (5/1941) tại Pác Bó quyết định thành lập mặt trận nào?', opts: ['Mặt trận Dân chủ Đông Dương', 'Mặt trận Việt Minh', 'Mặt trận Liên Việt', 'Mặt trận Tổ quốc Việt Nam'], ans: 1, exp: 'Ngày 19/5/1941 thành lập Việt Nam Độc lập Đồng minh (Việt Minh).' },
+      { q: 'Ngày 02/09/1945, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại đâu?', opts: ['Quảng trường Nhà hát Lớn', 'Quảng trường Ba Đình (Hà Nội)', 'Chiến khu Tân Trào', 'Bến cảng Nhà Rồng'], ans: 1, exp: 'Tại Quảng trường Ba Đình, Hà Nội, khai sinh nước Việt Nam Dân chủ Cộng hòa.' },
+      { q: 'Sau năm 1954, hai nhiệm vụ chiến lược của cách mạng Việt Nam là gì?', opts: ['Xây dựng CNXH ở miền Bắc và cách mạng dân tộc dân chủ nhân dân ở miền Nam', 'Kháng chiến chống Pháp ở miền Bắc', 'Tổng tuyển cử ngay năm 1955', 'Công nghiệp hóa ở miền Nam'], ans: 0, exp: 'Miền Bắc là hậu phương lớn xây dựng CNXH; miền Nam tiếp tục đấu tranh giải phóng, thống nhất.' },
+      { q: 'Năm 1987, Nghị quyết 24C/18.65 của UNESCO tôn vinh Chủ tịch Hồ Chí Minh là gì?', opts: ['Nhà ngoại giao xuất sắc Đông Nam Á', 'Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam', 'Nhà giáo dục Phong trào Không liên kết', 'Kiến trúc sư hòa bình châu Á'], ans: 1, exp: 'UNESCO thông qua Nghị quyết 24C/18.65 tại Paris năm 1987.' },
+      { q: 'Văn kiện được Chủ tịch Hồ Chí Minh viết từ năm 1965 đến năm 1969 gửi gắm tâm nguyện cuối đời là gì?', opts: ['Sửa đổi lối làm việc', 'Thường thức chính trị', 'Bản Di chúc', 'Lời kêu gọi toàn quốc kháng chiến'], ans: 2, exp: 'Bản Di chúc thiêng liêng là bảo vật quốc gia tổng kết tư tưởng và tình cảm của Người.' }
+    ];
+
+    (function initQuiz() {
+      var grid = document.getElementById('quizGrid');
+      var scoreEl = document.getElementById('quizScore');
+      var correct = 0;
+
+      function renderQuiz() {
+        correct = 0;
+        scoreEl.textContent = 'Kết quả: 0 / ' + QUESTIONS.length;
+        grid.innerHTML = '';
+        QUESTIONS.forEach(function (q, qi) {
+          var card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = '<div><div class="kicker">Câu ' + (qi + 1 < 10 ? '0' + (qi + 1) : qi + 1) + ' · Tư liệu lịch sử</div><h4 style="font-size:1.08rem; margin-bottom:0.85rem;">' + q.q + '</h4></div>';
+          var optsWrap = document.createElement('div');
+          var exp = document.createElement('p');
+          exp.className = 'hidden';
+          exp.style.cssText = 'font-size:0.84rem; margin-top:0.75rem; border-top:1px solid var(--border); padding-top:0.6rem; color:var(--bronze);';
+          exp.textContent = 'Giải thích: ' + q.exp;
+
+          q.opts.forEach(function (opt, oi) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-option';
+            b.textContent = String.fromCharCode(65 + oi) + '. ' + opt;
+            b.addEventListener('click', function () {
+              optsWrap.querySelectorAll('.quiz-option').forEach(function (el, idx) {
+                el.disabled = true;
+                if (idx === q.ans) el.classList.add('correct');
+                else if (idx === oi) el.classList.add('wrong');
+              });
+              if (oi === q.ans) {
+                correct++;
+                scoreEl.textContent = 'Kết quả: ' + correct + ' / ' + QUESTIONS.length;
+              }
+              exp.classList.remove('hidden');
+            });
+            optsWrap.appendChild(b);
+          });
+          card.appendChild(optsWrap);
+          card.appendChild(exp);
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
+      renderQuiz();
+    })();
+
+    // 9. Nguồn chính thống
+    var SOURCES = [
+      { cat: 'Trang Thông tin điện tử Hồ Chí Minh', title: 'Tiểu sử, Cuộc đời và Sự nghiệp (Báo Nhân Dân)', url: 'https://hochiminh.vn/cuoc-doi-su-nghiep' },
+      { cat: 'Tư liệu Văn kiện Đảng', title: 'Hệ thống Tư liệu - Văn kiện Đảng Cộng sản Việt Nam', url: 'https://tulieuvankien.dangcongsan.vn' },
+      { cat: 'Bảo tàng Hồ Chí Minh', title: 'Kho hiện vật & Di sản Quốc gia — Bảo tàng Hồ Chí Minh', url: 'https://baotanghochiminh.vn' },
+      { cat: 'Cổng Thông tin Chính phủ', title: 'Tư liệu Chủ tịch Hồ Chí Minh & Nghị quyết UNESCO 1987', url: 'https://baochinhphu.vn' },
+      { cat: 'Trang Thông tin điện tử Hồ Chí Minh', title: 'Di chúc của Chủ tịch Hồ Chí Minh (1965–1969)', url: 'https://hochiminh.vn/di-chuc' },
+      { cat: 'Báo Quân đội Nhân dân', title: 'Tư liệu Lịch sử & Quân sự Hồ Chí Minh', url: 'https://www.qdnd.vn' }
+    ];
+    document.getElementById('sourcesGrid').innerHTML = SOURCES.map(function (s, i) {
+      return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none; color:inherit;"><div><div class="kicker">0' + (i + 1) + ' · ' + s.cat + '</div><h3 style="font-size:1.15rem; margin-bottom:0.4rem;">' + s.title + '</h3></div><div class="source-link">' + s.url + ' ↗</div></a>';
+    }).join('');
   </script>
 </body>
 </html>
