@@ -195,7 +195,7 @@
     .card, .doc-card, .milestone {
       background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; min-width: 0; overflow-wrap: anywhere;
     }
-    .factor-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 2.5rem; }
+    .factor-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem; align-items: center; border-top: 1px solid var(--border); padding-top: 2rem; margin-bottom: 2.5rem; }
     .factor-row.reverse .factor-body { order: 2; }
     @media (max-width: 860px) {
       .factor-row { grid-template-columns: minmax(0, 1fr); }
@@ -203,9 +203,10 @@
     }
     .detail-list { padding-left: 1.2rem; font-size: 0.94rem; color: #44403C; }
     .detail-list li { margin-bottom: 0.45rem; }
-    .photo-frame { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-    .photo-frame img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; }
-    .photo-frame figcaption { margin-top: 0.6rem; font-size: 0.8rem; font-style: italic; color: var(--muted); }
+    .photo-frame { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.65rem; min-width: 0; }
+    .photo-img-wrap { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: #e7e5e4; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 6px; display: block; }
+    .photo-frame figcaption { margin-top: 0; padding: 0 0.2rem; font-size: 0.8rem; line-height: 1.45; font-style: italic; color: var(--muted); }
     blockquote {
       margin: 1.15rem 0; padding: 0.95rem 1.15rem;
       border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
@@ -481,7 +482,9 @@
           <p class="source-link">Nguồn chính thống: <a href="https://hochiminh.vn/tin-tuc/tu-ben-nha-rong-ten-nguoi-sang-mai-12427" target="_blank" rel="noopener noreferrer">hochiminh.vn — Từ Bến Nhà Rồng, tên Người sáng mãi ↗</a></p>
         </div>
         <figure class="photo-frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Ben_Nha_Rong.JPG" alt="Hình 1 · Di tích Bến Nhà Rồng (Bảo tàng Hồ Chí Minh - Chi nhánh TP. Hồ Chí Minh), nơi khởi đầu hải trình 30 năm tìm đường cứu nước năm 1911." referrerpolicy="no-referrer" />
+          <div class="photo-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Ben_Nha_Rong.JPG" alt="Hình 1 · Di tích Bến Nhà Rồng (Bảo tàng Hồ Chí Minh - Chi nhánh TP. Hồ Chí Minh), nơi khởi đầu hải trình 30 năm tìm đường cứu nước năm 1911." referrerpolicy="no-referrer" />
+          </div>
           <figcaption>Hình 1 · Di tích Bến Nhà Rồng (Bảo tàng Hồ Chí Minh - Chi nhánh TP. Hồ Chí Minh), nơi khởi đầu hải trình 30 năm tìm đường cứu nước năm 1911.</figcaption>
         </figure>
       </article>
@@ -499,7 +502,9 @@
           <p class="source-link">Nguồn chính thống: <a href="https://dsvh.gov.vn/danh-muc-di-tich-quoc-gia-dac-biet-1752" target="_blank" rel="noopener noreferrer">dsvh.gov.vn — Danh mục Di tích Quốc gia đặc biệt (Kim Liên) ↗</a></p>
         </div>
         <figure class="photo-frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Kim_Lien_Monuments_Park.JPG/1280px-Kim_Lien_Monuments_Park.JPG" alt="Hình 2 · Khu di tích lịch sử quốc gia đặc biệt Kim Liên, huyện Nam Đàn, tỉnh Nghệ An — quê hương Chủ tịch Hồ Chí Minh." referrerpolicy="no-referrer" />
+          <div class="photo-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Kim_Lien_Monuments_Park.JPG/1280px-Kim_Lien_Monuments_Park.JPG" alt="Hình 2 · Khu di tích lịch sử quốc gia đặc biệt Kim Liên, huyện Nam Đàn, tỉnh Nghệ An — quê hương Chủ tịch Hồ Chí Minh." referrerpolicy="no-referrer" />
+          </div>
           <figcaption>Hình 2 · Khu di tích lịch sử quốc gia đặc biệt Kim Liên, huyện Nam Đàn, tỉnh Nghệ An — quê hương Chủ tịch Hồ Chí Minh.</figcaption>
         </figure>
       </article>
@@ -517,7 +522,9 @@
           <p class="source-link">Nguồn chính thống: <a href="https://baotanglichsu.vn/vi/Articles/3096/71500/nhung-nam-sinh-cua-nguyen-ai-quoc-trong-ho-so-luu-tru-cua-phap.html" target="_blank" rel="noopener noreferrer">baotanglichsu.vn — Hồ sơ lưu trữ về thân thế Nguyễn Ái Quốc ↗</a></p>
         </div>
         <figure class="photo-frame">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Su%E1%BB%91i_L%C3%AA-nin%2C_%C4%90%C3%B4ng_B%E1%BA%AFc_2012.JPG/1280px-Su%E1%BB%91i_L%C3%AA-nin%2C_%C4%90%C3%B4ng_B%E1%BA%AFc_2012.JPG" alt="Hình 3 · Suối Lê-nin và núi Các-mác tại Pác Bó (Cao Bằng) — nơi Người trở về trực tiếp lãnh đạo cách mạng năm 1941." referrerpolicy="no-referrer" />
+          <div class="photo-img-wrap">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Su%E1%BB%91i_L%C3%AA-nin%2C_%C4%90%C3%B4ng_B%E1%BA%AFc_2012.JPG/1280px-Su%E1%BB%91i_L%C3%AA-nin%2C_%C4%90%C3%B4ng_B%E1%BA%AFc_2012.JPG" alt="Hình 3 · Suối Lê-nin và núi Các-mác tại Pác Bó (Cao Bằng) — nơi Người trở về trực tiếp lãnh đạo cách mạng năm 1941." referrerpolicy="no-referrer" />
+          </div>
           <figcaption>Hình 3 · Suối Lê-nin và núi Các-mác tại Pác Bó (Cao Bằng) — nơi Người trở về trực tiếp lãnh đạo cách mạng năm 1941.</figcaption>
         </figure>
       </article>
